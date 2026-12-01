@@ -1,0 +1,37 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "qris-dana-gateway",
+	"main": "src/index.js",
+	"compatibility_date": "2025-09-01",
+	"observability": {
+		"enabled": true
+	},
+	"vars": {
+		"BASE_DOMAIN": "example.com",
+		"QRIS_MERCHANT_NAME": "DANA BISNIS STORE",
+		"QRIS_ALLOWED_PACKAGES": "id.dana,com.gojek.gopaymerchant,com.gojek.gobiz",
+		"CHECKOUT_DISABLED": "0",
+		"CHECKOUT_MIN_AMOUNT": "0",
+		"TELEGRAM_BOT_USERNAME": "YourStoreBot"
+	},
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/*",
+			"!/img/*"
+		]
+	},
+	"triggers": {
+		"crons": [
+			"* * * * *"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "CONVERT_DB",
+			"database_name": "qris-gateway-db",
+			"database_id": "GANTI_DENGAN_D1_DATABASE_ID"
+		}
+	]
+}

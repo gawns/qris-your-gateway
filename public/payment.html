@@ -1,0 +1,2244 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1D44">
+<title>Bayar - router.thhj</title>
+<link rel="icon" href="/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;500;700&family=M+PLUS+1+Code:wght@400;500&display=swap">
+<script>try{var t=localStorage.getItem("thhj-theme")||sessionStorage.getItem("thhj-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  --kon:#0F1D44;--kon-2:#16285A;--kon-3:#1E3570;--gofun:#EEEADF;--nezumi:#9AA3B2;
+  --shu:#D5391F;--shu-deep:#B3301A;--kin:#C9A24A;--wakatake:#5DAC81;--kaki:#EE7B45;
+  --kin-dim:rgba(var(--kin-rgb),.38);--card:#212121;--warn:#FF8F7A;
+  --kon-rgb:15,29,68;--fg-rgb:238,234,223;--kin-rgb:201,162,74;--shu-rgb:213,57,31;
+  --font-display:'Dela Gothic One','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;
+  --font-body:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Noto Sans JP',system-ui,sans-serif;
+  --font-mono:'M PLUS 1 Code',ui-monospace,Menlo,Consolas,monospace;
+  --bg:linear-gradient(180deg,#0C1838 0%,#13265A 52%,#1F3A78 100%);
+  color-scheme:dark;
+}
+/* tema yang sama dengan website utama (dipilih dari dialog Akun) */
+html[data-theme="korea"]{--kon:#FFFFFF;--kon-2:#F3F3F3;--kon-3:#DCE6F5;--gofun:#111111;--nezumi:#555555;--shu:#CD2E3A;--shu-deep:#9E1F2A;--kin:#0047A0;--kon-rgb:255,255,255;--fg-rgb:17,17,17;--kin-rgb:0,71,160;--shu-rgb:205,46,58;--bg:#EEF3FB;--font-display:'Black Han Sans','Archivo Black',sans-serif;--font-body:'Noto Sans KR','Inter',sans-serif;color-scheme:light}
+html[data-theme="indonesia"]{--kon:#FFFFFF;--kon-2:#F7EDED;--kon-3:#F0DCDC;--gofun:#1B0F0F;--nezumi:#6B5757;--shu:#CE1126;--shu-deep:#9E0D1D;--kin:#B30F20;--kon-rgb:255,255,255;--fg-rgb:27,15,15;--kin-rgb:179,15,32;--shu-rgb:206,17,38;--bg:#F7EDED;--font-display:'Young Serif',Georgia,serif;--font-body:'Plus Jakarta Sans','Inter',sans-serif;color-scheme:light}
+html[data-theme="skandinavia"]{--kon:#FFFFFF;--kon-2:#F2F7FB;--kon-3:#DCEAF4;--gofun:#0B1F2E;--nezumi:#4F6475;--shu:#FECC02;--shu-deep:#C99E00;--kin:#006AA7;--kon-rgb:255,255,255;--fg-rgb:11,31,46;--kin-rgb:0,106,167;--shu-rgb:254,204,2;--bg:#EAF3F9;--font-display:'DM Sans',sans-serif;--font-body:'DM Sans',sans-serif;color-scheme:light}
+html[data-theme="prancis"]{--kon:#FFFFFF;--kon-2:#F3F6FB;--kon-3:#DCE6F4;--gofun:#0B1B33;--nezumi:#54617A;--shu:#D63226;--shu-deep:#A8241A;--kin:#0055A4;--kon-rgb:255,255,255;--fg-rgb:11,27,51;--kin-rgb:0,85,164;--shu-rgb:214,50,38;--bg:#EEF3FA;--font-display:'Cormorant Garamond',Georgia,serif;--font-body:'Jost','Inter',sans-serif;color-scheme:light}
+html[data-theme="italia"]{--kon:#FFFFFF;--kon-2:#F2F7F4;--kon-3:#DCEBE1;--gofun:#14231A;--nezumi:#55665B;--shu:#CE2B37;--shu-deep:#9E1E28;--kin:#007A3B;--kon-rgb:255,255,255;--fg-rgb:20,35,26;--kin-rgb:0,122,59;--shu-rgb:206,43,55;--bg:#EEF5F0;--font-display:'DM Serif Display',Georgia,serif;--font-body:'Karla','Inter',sans-serif;color-scheme:light}
+html[data-theme="swiss"]{--kon:#FFFFFF;--kon-2:#F2F2F2;--kon-3:#E5E5E5;--gofun:#000000;--nezumi:#595959;--shu:#D52B1E;--shu-deep:#A81F15;--kin:#000000;--kon-rgb:255,255,255;--fg-rgb:0,0,0;--kin-rgb:0,0,0;--shu-rgb:213,43,30;--bg:#FFFFFF;--font-display:'Helvetica Neue',Helvetica,Arial,'Inter',sans-serif;--font-body:'Helvetica Neue',Helvetica,Arial,'Inter',sans-serif;color-scheme:light}
+html[data-theme]:not([data-theme="jepang"]){--card:var(--kon-2);--wakatake:#1E7A4C;--kaki:#B84A12;--warn:#B3261E;--sh-rgb:255,255,255}
+html[data-theme]:not([data-theme="jepang"]) .total{background:rgba(var(--fg-rgb),.04)}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--gofun);font:400 16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--kin);outline-offset:3px}
+.wrap{width:100%;max-width:560px;margin-inline:auto;padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.brand{display:inline-block;margin:6px 0 22px;font:500 18px/1 var(--font-mono);text-decoration:none}
+.brand span{color:var(--kin)}
+
+.card{position:relative;padding:28px;background:var(--card);border:2px solid color-mix(in srgb,var(--acc,var(--kin)) 70%,transparent);border-radius:28px;box-shadow:7px 7px 0 color-mix(in srgb,var(--acc,var(--kin)) 30%,transparent);animation:rise .5s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes rise{from{opacity:0;translate:0 12px}}
+.kick{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 14px;border-radius:999px;background:rgba(var(--kin-rgb),.14);color:var(--kin);font:700 13px/1 var(--font-body)}
+h1{margin:14px 0 6px;font:400 clamp(22px,5.4vw,28px)/1.25 var(--font-display);text-wrap:balance}
+.sub{margin:0 0 18px;color:var(--nezumi);font-size:14px}
+
+dl.rows{margin:6px 0 0;display:grid}
+dl.rows div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px dotted rgba(var(--kin-rgb),.3)}
+dt{color:var(--nezumi);font:500 14px/1.5 var(--font-body)}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+dd.big{font:400 19px/1.35 var(--font-display)}
+dd s{margin-right:8px;color:var(--nezumi);font:400 14px var(--font-body)}
+.off{display:inline-block;margin-left:8px;padding:3px 12px;border-radius:999px;background:var(--wakatake);color:#fff;font:700 12px var(--font-body)}
+
+.qty{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 4px}
+.qty label{font:700 14px var(--font-body)}
+.step{display:inline-flex;align-items:center;gap:6px;padding:4px;border:1px solid rgba(var(--fg-rgb),.28);border-radius:999px}
+.step button{width:40px;height:40px;border:0;border-radius:50%;background:rgba(var(--fg-rgb),.08);color:var(--gofun);font:700 20px/1 var(--font-body);cursor:pointer;transition:background .2s,transform .12s}
+.step button:hover:not(:disabled){background:rgba(var(--fg-rgb),.18)}
+.step button:active:not(:disabled){transform:scale(.92)}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step input{width:56px;border:0;background:transparent;color:var(--gofun);text-align:center;font:700 18px var(--font-mono);-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.hint{margin:6px 0 0;text-align:right;font-size:12.5px;color:var(--nezumi)}
+
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 18px;padding:16px 18px;border:2px dashed var(--kin-dim);border-radius:20px;background:rgba(var(--sh-rgb,6,12,30),.18)}
+.total span{font:700 14px var(--font-body);color:var(--kin)}
+.total b{font:400 28px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 26px;border:2px solid rgba(var(--fg-rgb),.28);border-radius:999px;background:rgba(var(--fg-rgb),.07);color:var(--gofun);text-decoration:none;font:700 15px/1.2 var(--font-body);cursor:pointer;transition:background .2s,transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.btn:hover{background:rgba(var(--fg-rgb),.16)}
+.btn:active{transform:translateY(2px) scale(1.02,.96);transition-duration:.05s}
+.btn.primary{background:var(--shu);border-color:var(--shu);color:#fff;box-shadow:0 4px 0 var(--shu-deep)}
+html[data-theme="skandinavia"] .btn.primary{color:#0B1F2E}
+.btn.primary:hover{background:color-mix(in srgb,var(--shu),#fff 14%)}
+.btn.primary:active{box-shadow:0 1px 0 var(--shu-deep);transform:translateY(3px)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}
+.btn.block{width:100%}
+.link{margin-top:10px;padding:10px;border:0;background:none;color:var(--nezumi);font:500 14px var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:hover{color:var(--gofun)}
+.actions{display:grid;gap:10px;margin-top:20px}
+.center{text-align:center}
+
+.note{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--kin);border-radius:0 12px 12px 0;background:rgba(var(--kin-rgb),.1);font-size:13.5px;line-height:1.55}
+.note.bad{border-color:var(--warn);background:rgba(255,143,122,.1)}
+.note.ok{border-color:var(--wakatake);background:rgba(93,172,129,.12)}
+.dc{margin:16px 0 0;padding:14px 16px;border:1px solid rgba(var(--kin-rgb),.35);border-radius:18px;background:rgba(var(--kin-rgb),.08);font-size:13.5px;line-height:1.55}
+.dc.ok{border-color:var(--wakatake);background:rgba(93,172,129,.12)}
+.dc.warn{border-color:var(--warn);background:rgba(255,143,122,.1)}
+.dc p{margin:4px 0 0;color:var(--nezumi)}
+.dc .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dc .btn{min-height:42px;padding:8px 18px;font-size:14px}
+.dc .link{margin:0;padding:8px 4px;font-size:13px}
+.foot{margin:16px 0 0;text-align:center;font-size:12.5px;color:var(--nezumi)}
+
+.ico{display:grid;place-items:center;width:64px;height:64px;margin:4px auto 14px;border-radius:50%;background:rgba(var(--kin-rgb),.14);color:var(--kin)}
+.ico svg{width:30px;height:30px}
+.ico.ok{background:rgba(93,172,129,.18);color:var(--wakatake)}
+.ico.bad{background:rgba(255,143,122,.16);color:var(--warn)}
+.spin{width:30px;height:30px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.timer{font:500 13px var(--font-mono);color:var(--nezumi);margin-top:6px}
+
+.skel{height:18px;margin:14px 0;border-radius:8px;background:linear-gradient(90deg,rgba(var(--fg-rgb),.07) 25%,rgba(var(--fg-rgb),.18) 50%,rgba(var(--fg-rgb),.07) 75%) 0 0/200% 100%;animation:sh 1.3s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(max-width:480px){
+ .app{padding-inline:12px}
+ .card{padding:18px 14px;border-radius:20px}
+ .card dl.rows div{gap:6px 10px}
+ .card dl.rows dd{min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:right}
+ .card dl.rows dd.big{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:4px 6px}
+ .dc{padding:11px 13px}
+ .dc .dh{font-size:13px}
+ .qty{flex-wrap:wrap;gap:8px}
+ .total b{font-size:24px}
+}
+.card,.panel,.dc,.hist-card,.mbox{min-width:0;max-width:100%}
+.card,.panel,.dc,.hist-card{overflow:hidden}
+.dc .dx,.dc p,.dc code,.dc a{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.dc .row,.dc .row-l{flex-wrap:wrap;max-width:100%;min-width:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}.spin{animation-duration:1.6s!important}}
+
+/* ===== layout 3 panel (desktop) / satu kolom (mobile) ===== */
+body{overflow-x:hidden}
+.app{display:grid;grid-template-columns:minmax(210px,1fr) minmax(340px,480px) minmax(240px,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:22px;height:100svh;max-width:1180px;margin:0 auto;padding:max(14px,env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:2px 2px 12px}
+.brand{margin:0}
+.back{font:500 13px var(--font-body);color:var(--nezumi);text-decoration:none;transition:color .2s}.back:hover{color:var(--gofun)}
+.pick{grid-column:1;grid-row:2/4}
+.card{grid-column:2;grid-row:2/4;align-self:center;max-height:100%;overflow:auto;padding:22px 24px;scrollbar-width:thin}
+.card dl.rows div{padding:7px 0}.card h1{margin:12px 0 4px}.card .sub{margin-bottom:12px}
+.cart{grid-column:3;grid-row:2;align-self:start;max-height:100%}
+.paywrap{grid-column:3;grid-row:3;padding-top:12px}
+.paywrap .total{margin:0 0 10px;padding:12px 16px}.paywrap .total b{font-size:24px}
+.side{display:flex;flex-direction:column;gap:8px;overflow:auto;align-self:center;max-height:100%;scrollbar-width:thin}
+.ptitle{margin:0 4px 2px;font:700 11.5px var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--nezumi)}
+.pi{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;border:2px solid rgba(var(--fg-rgb),.16);border-radius:18px;background:rgba(var(--fg-rgb),.05);color:var(--gofun);text-align:left;font:700 14px/1.3 var(--font-body);cursor:pointer;transition:border-color .25s,background .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.pi small{display:block;margin-top:2px;color:var(--nezumi);font:400 12px var(--font-body)}
+.pi:hover:not(:disabled){transform:translateX(4px);background:rgba(var(--fg-rgb),.1)}
+.pi.on{border-color:var(--kin);background:rgba(var(--kin-rgb),.13)}
+.pi:disabled{opacity:.45;cursor:not-allowed}
+.pi .q{min-width:26px;padding:2px 8px;border-radius:999px;background:var(--wakatake);color:#fff;font:700 12px var(--font-mono);text-align:center}
+.pi .q.new{animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{scale:.4;opacity:0}}
+.panel{padding:6px 16px;border:2px solid rgba(var(--kin-rgb),.3);border-radius:22px;background:var(--card)}
+.panel .sub{margin:10px 0}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dotted rgba(var(--kin-rgb),.3);font-size:13.5px;cursor:pointer;animation:rise .35s cubic-bezier(.22,1,.36,1) backwards}
+.ci:last-child{border-bottom:0}
+.ci small{color:var(--nezumi)}
+.ci .x{width:28px;height:28px;border:0;border-radius:50%;background:rgba(var(--fg-rgb),.08);color:var(--gofun);font:700 16px/1 var(--font-body);cursor:pointer;transition:background .2s,transform .2s}
+.ci .x:hover{background:var(--warn);color:#fff;transform:rotate(90deg)}
+.swap{animation:swap .38s cubic-bezier(.22,1,.36,1)}
+@keyframes swap{from{opacity:0;translate:0 10px}}
+.side .foot{margin:4px 0 0;text-align:left}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(6,12,30,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.modal.open{opacity:1;visibility:visible;transition:opacity .25s}
+.mbox{width:100%;max-width:400px;padding:26px 22px 22px;border-radius:26px;background:var(--card);border:2px solid var(--kin-dim);text-align:center;scale:.9;translate:0 16px;transition:scale .4s cubic-bezier(.34,1.56,.64,1),translate .4s cubic-bezier(.34,1.56,.64,1)}
+.modal.open .mbox{scale:1;translate:0 0}
+.mbox h1{margin:4px 0 6px;font-size:20px}.mbox .sub{margin:0 0 18px;font-size:14px}
+.app.solo{display:block;height:auto;min-height:100svh;overflow:visible;max-width:560px}
+.app.solo .pick,.app.solo .cart,.app.solo .paywrap{display:none}
+.app.solo .card{max-height:none;overflow:visible}
+@media(max-height:700px) and (min-width:901px){.app{height:auto;min-height:100svh;overflow:visible}}
+@media(max-width:900px){
+ .app{display:flex;flex-direction:column;gap:12px;height:auto;min-height:100svh;overflow:visible;padding-bottom:0;max-width:560px}
+ .top{padding-bottom:0}
+ .side{overflow:visible;max-height:none;align-self:stretch}
+ .pick{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}
+ .pick::-webkit-scrollbar{display:none}.pick .ptitle{display:none}
+ .pick .pi{flex:0 0 auto;width:auto;min-width:180px;scroll-snap-align:start}
+ .pick .pi:hover:not(:disabled){transform:none}
+ .card{max-height:none;overflow:visible;padding:20px 18px}
+ .paywrap{position:sticky;bottom:0;z-index:5;margin-inline:-16px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--kon) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(var(--kin-rgb),.3)}
+ .paywrap .total{padding:8px 14px;margin-bottom:8px}.paywrap .total b{font-size:22px}
+}
+
+/* ===== revisi: tanpa scrollbar, tengah, popup rincian, info Discord oranye ===== */
+.app{overflow:visible}
+.side,.card{overflow:visible}
+.pi:hover:not(:disabled){transform:none;background:rgba(var(--fg-rgb),.1);box-shadow:0 0 0 3px rgba(var(--kin-rgb),.14)}
+.pi:active:not(:disabled){transform:scale(.985)}
+@media(max-height:720px) and (min-width:901px){.app{height:auto;min-height:100svh}}
+.card dl.rows div,dl.rows div,.total,.ci,.rvr,.pi{align-items:center}
+.off{vertical-align:middle}
+button.total{appearance:none;-webkit-appearance:none;width:100%;color:var(--gofun);text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+button.total:not(:disabled):hover{border-color:var(--kin);background:rgba(var(--kin-rgb),.1)}
+button.total:not(:disabled):active{transform:scale(.985)}
+button.total:disabled{cursor:default}
+.total span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rv-h{font:500 12px var(--font-body);color:var(--nezumi);text-decoration:underline;text-underline-offset:3px}
+.btn.off{opacity:.7;border-style:dashed;color:var(--nezumi);background:rgba(var(--fg-rgb),.05)}
+.dc,.dc.ok,.dc.warn{margin:0;padding:14px 16px;border:2px solid var(--kaki);border-radius:20px;background:color-mix(in srgb,var(--kaki) 14%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--kaki) 12%,transparent);color:var(--gofun);animation:rise .4s cubic-bezier(.22,1,.36,1) backwards}
+.dc .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.dc .btn,.dc .link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:0;padding:8px 16px;border:2px solid color-mix(in srgb,var(--kaki) 55%,transparent);border-radius:999px;background:transparent;color:var(--gofun);font:700 13px/1.2 var(--font-body);text-decoration:none;cursor:pointer;transition:background .2s,transform .12s,border-color .2s}
+.dc .btn:hover,.dc .link:hover{background:color-mix(in srgb,var(--kaki) 22%,transparent);color:var(--gofun)}
+.dc .btn:active,.dc .link:active{transform:scale(.97)}
+.dc .btn.primary{background:var(--kaki);border-color:var(--kaki);color:#1A0E06;box-shadow:0 3px 0 color-mix(in srgb,var(--kaki) 65%,#000)}
+.dc .btn.primary:hover{background:color-mix(in srgb,var(--kaki),#fff 14%);color:#1A0E06}
+html[data-theme]:not([data-theme="jepang"]) .dc .btn.primary{color:#fff}
+.dc #dcOff{border-color:var(--warn);color:var(--warn)}
+.dc #dcOff:hover{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+@media(max-width:900px){
+ .pick{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin-inline:0;padding:0;gap:8px}
+ .pick .ptitle{display:block;grid-column:1/-1}
+ .pick .pi{min-width:0;width:100%;padding:10px 12px;font-size:13px}
+ .pick .pi small{font-size:11.5px}
+}
+
+/* ===== revisi 2: Discord collapsible, rincian struk, timer, mobile ===== */
+.top{flex-wrap:wrap}
+
+/* banner pesanan menunggu bayar (mendukung multi-order pending) */
+.pend{flex:1 0 100%;order:3;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pend[hidden],.app.solo .pend{display:none}
+.pend-row{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;border:2px solid color-mix(in srgb,var(--kin) 60%,transparent);border-radius:18px;background:rgba(var(--kin-rgb),.12);animation:rise .4s cubic-bezier(.22,1,.36,1) backwards}
+.pend-row .pic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(var(--kin-rgb),.18);color:var(--kin)}
+.pend-row .pic svg{width:20px;height:20px}
+.pend-row .pt{flex:1;min-width:0;display:grid;font-size:13.5px;line-height:1.35}
+.pend-row .pt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pend-row .pt small{color:var(--nezumi);font-size:12.5px}
+.pend-row .cdv,.cd b{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.pend-row .cdv{color:var(--gofun);font-weight:500}
+.pend-row .btn{min-height:38px;padding:6px 16px;font-size:13.5px}
+.guest-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.guest-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 10px;border:1.5px solid rgba(var(--fg-rgb),.22);border-radius:14px;background:rgba(var(--fg-rgb),.06);color:var(--gofun);font:700 12.5px/1.2 var(--font-body);cursor:pointer;transition:background .18s,border-color .18s,transform .12s}
+.guest-btn:hover:not(:disabled){background:rgba(var(--kin-rgb),.16);border-color:var(--kin)}
+.guest-btn:active:not(:disabled){transform:scale(.97)}
+.guest-btn:disabled{opacity:.45;cursor:not-allowed}
+.guest-btn svg{width:15px;height:15px;flex:none}
+@media(max-width:480px){.guest-acts{grid-template-columns:1fr}}
+
+/* hitung mundur di halaman status order */
+.cd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 16px;border:2px dashed var(--kin-dim);border-radius:18px;background:rgba(var(--kin-rgb),.08)}
+.cd span{font:700 13px var(--font-body);color:var(--kin)}
+.cd b{font-size:28px;font-weight:400;line-height:1;letter-spacing:.02em}
+
+/* info Discord: ">" di depan, tombol +/- di kanan, bisa dilipat */
+.dc{padding:12px 16px}
+.dc .dh{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:2px 0;border:0;background:none;color:var(--kaki);font:700 14px/1.4 var(--font-body);text-align:left;cursor:pointer}
+.dc .gt{flex:none;display:grid;place-items:center;width:18px;height:18px}
+.dc .gt svg{width:18px;height:18px}
+.dc .tt{flex:1;min-width:0;overflow-wrap:anywhere}
+.dc .pm{position:relative;flex:none;width:26px;height:26px;border-radius:50%;border:2px solid color-mix(in srgb,var(--kaki) 55%,transparent);transition:background .2s,border-color .2s}
+.dc .pm::before,.dc .pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;margin:-1px 0 0 -5px;border-radius:2px;background:var(--kaki);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.dc .pm::after{transform:rotate(90deg)}
+.dc.open .pm::after{transform:rotate(0)}
+.dc .dh:hover .pm{background:color-mix(in srgb,var(--kaki) 22%,transparent);border-color:var(--kaki)}
+.dc .db{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.22,1,.36,1),visibility 0s .3s}
+.dc.open .db{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s cubic-bezier(.22,1,.36,1)}
+.dc .di{min-height:0;overflow:hidden}
+.dc .dx{padding-top:10px}
+
+/* rincian pesanan: gaya struk */
+.mbox.rvbox{max-width:440px;max-height:calc(100svh - 40px);padding:26px 20px 20px;overflow-y:auto;text-align:left;scrollbar-width:thin}
+.rvhead{text-align:center}
+.rvhead .ico{width:68px;height:68px;margin:0 auto 12px;box-shadow:0 0 0 8px rgba(var(--kin-rgb),.08)}
+.rvhead .ico svg{width:32px;height:32px}
+.rvbox h1{margin:0 0 4px;font-size:22px}
+.rvhead p{margin:0 0 18px;color:var(--nezumi);font-size:14px}
+.tk{border-radius:22px;background:rgba(var(--fg-rgb),.05);border:1.5px solid rgba(var(--kin-rgb),.35);overflow:hidden}
+.tk-i{padding:6px 16px 4px}
+.rvi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dotted rgba(var(--kin-rgb),.3);animation:rise .4s cubic-bezier(.22,1,.36,1) backwards}
+.rvi:last-child{border-bottom:0}
+.rvq{min-width:60px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);font:700 12.5px var(--font-mono);text-align:center;white-space:nowrap}
+.rvn b{display:block;font:700 15px/1.3 var(--font-body);overflow-wrap:anywhere}
+.rvn small{color:var(--nezumi);font-size:12.5px}
+.rvn s{margin-left:4px}
+.rva{font:400 17px var(--font-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tk-s{position:relative;padding:16px 16px 16px;border-top:2px dashed rgba(var(--kin-rgb),.5);text-align:center}
+.tk-s::before,.tk-s::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--card)}
+.tk-s::before{left:-12px}
+.tk-s::after{right:-12px}
+.rvl{display:block;color:var(--kin);font:700 13px var(--font-body)}
+.rvt2{display:block;margin:4px 0 0;color:var(--kin);font:400 clamp(30px,9vw,38px)/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.rvsv{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:999px;background:var(--wakatake);color:#fff;font:700 12.5px var(--font-body)}
+.rvm{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none;color:var(--nezumi);font-size:12.5px;text-align:left}
+.rvm li{display:flex;align-items:center;gap:8px}
+.rvm svg{flex:none;width:16px;height:16px;color:var(--kin)}
+.rvbox .btn{margin-top:16px}
+
+/* mobile: kartu produk cukup harga saja (tanpa stok & jumlah key) */
+@media(max-width:900px){
+ .pick .stk,.pick .q{display:none}
+ .pend{margin-top:8px}
+}
+@media(max-width:380px){
+ .pend-row .btn{padding:6px 12px}
+ .rvi{gap:8px}
+ .rvq{min-width:0;padding:5px 8px}
+}
+
+/* ===== latar bergaya Jepang: ombak seigaiha, matahari, cincin, gunung, kelopak sakura & percikan emas (hanya tema Jepang; tema lain tetap polos) ===== */
+.app{position:relative;z-index:1}
+.jp-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+html[data-theme]:not([data-theme="jepang"]) .jp-bg{display:none}
+/* ombak: wadah bertopeng diam, lapisan di dalamnya bergeser lewat transform (jalan di GPU) */
+.jp-bg .wv{position:absolute;inset:-20px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse at 50% 46%,#000 8%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 46%,#000 8%,transparent 78%)}
+.jp-bg .wv::before{content:"";position:absolute;top:0;bottom:0;left:-40px;right:0;background:var(--wave) 0 0/40px 20px;will-change:transform;animation:jpWave 10s linear infinite}
+.jp-bg .sun{position:absolute;width:min(46vmin,440px);aspect-ratio:1;right:6%;top:6%;border-radius:50%;background:radial-gradient(circle,rgba(var(--shu-rgb),.34) 0%,rgba(var(--shu-rgb),.12) 45%,transparent 70%);animation:jpSun 6s ease-in-out infinite alternate}
+.jp-bg .orb{position:absolute;inset:0;margin:auto;width:min(82vmin,700px);height:min(82vmin,700px);border-radius:50%;border:1px dashed rgba(var(--kin-rgb),.26);animation:jpSpin 56s linear infinite}
+.jp-bg .orb.o2{width:min(58vmin,500px);height:min(58vmin,500px);border-color:rgba(var(--fg-rgb),.11);animation-duration:38s;animation-direction:reverse}
+.jp-bg .mt{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh;min-height:180px}
+.jp-bg .kj{position:absolute;right:22px;bottom:14px;writing-mode:vertical-rl;font:400 clamp(64px,11vw,120px)/1 var(--font-display);color:var(--kin);opacity:.06;user-select:none}
+.jp-bg .pt{position:absolute;top:-24px;width:var(--s);height:calc(var(--s) * .72);border-radius:100% 0 100% 0;opacity:0;animation:jpFall var(--t) linear var(--d) infinite}
+.jp-bg .pt.pk{background:#E59BB5}
+.jp-bg .pt.au{background:var(--kin);border-radius:50%;width:calc(var(--s) * .4);height:calc(var(--s) * .4);box-shadow:0 0 8px rgba(var(--kin-rgb),.7)}
+@keyframes jpWave{to{transform:translate3d(40px,0,0)}}
+@keyframes jpSun{from{transform:translate(0,0) scale(.94)}to{transform:translate(-14px,10px) scale(1.06)}}
+@keyframes jpSpin{to{transform:rotate(360deg)}}
+@keyframes jpFall{0%{transform:translate(0,-6vh) rotate(0);opacity:0}12%{opacity:.8}88%{opacity:.8}100%{transform:translate(var(--x),112vh) rotate(420deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.jp-bg .pt{display:none}.jp-bg .wv::before,.jp-bg .sun,.jp-bg .orb{animation:none!important}}
+
+/* ===== Riwayat order (tombol di kotak Discord, section 1 kolom, popup invoice) ===== */
+.dc .row{justify-content:space-between}
+.dc .row-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dc .btn-hist{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border:1.5px solid rgba(var(--kin-rgb),.65);border-radius:999px;background:rgba(var(--kin-rgb),.16);color:var(--kin);font:700 12.5px/1.2 var(--font-body);cursor:pointer;transition:background .2s,border-color .2s,transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.dc .btn-hist svg{width:14px;height:14px;flex:none}
+.dc .btn-hist:hover{background:rgba(var(--kin-rgb),.28);border-color:var(--kin);box-shadow:0 0 0 3px rgba(var(--kin-rgb),.14);transform:translateY(-1px)}
+.dc .btn-hist:active{transform:scale(.96)}
+
+.app{transition:max-width .42s cubic-bezier(.22,1,.36,1)}
+.pick,.card,.cart,.paywrap{transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.hist-view{grid-column:1/-1;grid-row:2;width:100%;margin:0 auto;align-self:start;opacity:0;transform:translateX(44px);pointer-events:none;visibility:hidden;height:0;overflow:hidden;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s .42s}
+.app.hist-mode{max-width:580px;grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;min-height:100svh;gap:0}
+.app.hist-mode .pend{display:none}
+.app.hist-mode .pick,.app.hist-mode .card,.app.hist-mode .cart,.app.hist-mode .paywrap{grid-column:1;grid-row:2;opacity:0;transform:translateX(-44px);pointer-events:none;visibility:hidden;height:0;max-height:0;overflow:hidden;padding:0;margin:0;border:0;background:none;box-shadow:none;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .24s ease,visibility 0s .34s}
+.app.hist-mode .hist-view{opacity:1;transform:translateX(0);pointer-events:auto;visibility:visible;height:auto;overflow:visible;margin-top:12px;transition:transform .42s cubic-bezier(.22,1,.36,1) .05s,opacity .34s ease .05s,visibility 0s}
+@media(max-width:900px){
+ .app{min-height:100svh;min-height:100dvh;min-height:var(--tg-viewport-stable-height,100dvh);padding-bottom:0}
+ .app:not(.hist-mode) .hist-view{position:absolute;left:0;top:0;width:0;height:0;margin:0;padding:0}
+ .paywrap{margin-top:auto;bottom:0;margin-bottom:0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 0 0 color-mix(in srgb,var(--kon) 90%,transparent)}
+}
+.hist-card{padding:24px 26px 22px;background:var(--card);border:2px solid color-mix(in srgb,var(--kin) 60%,transparent);border-radius:26px;box-shadow:6px 6px 0 color-mix(in srgb,var(--kin) 24%,transparent)}
+.hist-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(var(--fg-rgb),.1)}
+.hist-head h1{margin:0;font-size:clamp(20px,4.5vw,24px);line-height:1.2}
+.hist-head .sub{margin:3px 0 0;font-size:13px}
+.hist-msg{margin:6px 0;padding:10px 0;color:var(--nezumi);font-size:14px;text-align:center}
+.btn-back-co{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1.5px solid rgba(var(--fg-rgb),.2);border-radius:999px;background:transparent;color:var(--gofun);font:700 12.5px/1 var(--font-body);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn-back-co:hover{background:rgba(var(--fg-rgb),.1);border-color:var(--kin);transform:translateX(-2px)}
+.inv-list{display:flex;flex-direction:column}
+.inv-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 4px;border-bottom:1px dotted rgba(var(--kin-rgb),.28);animation:slideItem .38s cubic-bezier(.22,1,.36,1) backwards}
+.inv-row:last-child{border-bottom:0;padding-bottom:6px}
+@keyframes slideItem{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.inv-main{min-width:0;flex:1}
+.inv-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.inv-mush{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;flex:none}
+.inv-mush svg{width:15px;height:15px;display:block}
+.inv-mush.paid,.inv-st.paid,.inv-title.paid{color:var(--wakatake)}
+.inv-mush.pending,.inv-st.pending,.inv-title.pending{color:var(--kin)}
+.inv-mush.expired,.inv-st.expired,.inv-title.expired{color:var(--warn)}
+.inv-st{font:700 11px/1 var(--font-body);letter-spacing:.03em;text-transform:uppercase}
+.inv-title{font:700 14.5px/1.35 var(--font-mono);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv-sub{font:400 12px/1.4 var(--font-body);color:var(--nezumi);margin-top:2px}
+.inv-act{display:flex;align-items:center;gap:12px;flex:none}
+.inv-amt{font:400 16.5px/1 var(--font-display);font-variant-numeric:tabular-nums;color:var(--gofun)}
+.btn-det{padding:6px 13px;border:1.5px solid rgba(var(--kin-rgb),.5);border-radius:999px;background:rgba(var(--kin-rgb),.1);color:var(--kin);font:700 12px/1 var(--font-body);cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.btn-det:hover{background:rgba(var(--kin-rgb),.24);border-color:var(--kin)}
+.btn-det:active{transform:scale(.95)}
+.hist-foot{margin-top:16px;padding-top:16px;border-top:1px solid rgba(var(--fg-rgb),.1);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hist-foot-txt{flex:1;min-width:190px;font-size:12.5px;line-height:1.45;color:var(--nezumi)}
+.hist-foot-txt b{color:var(--gofun)}
+.btn-bot{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;background:#5865F2;color:#fff;font:700 12.5px/1.1 var(--font-body);text-decoration:none;transition:background .2s,transform .2s}
+.btn-bot:hover{background:#6875F5;transform:translateY(-1px)}
+.btn-bot svg{width:15px;height:15px}
+.wib-bar{margin:12px 0 0;padding:8px 12px;border-radius:14px;background:rgba(var(--fg-rgb),.05);border:1px solid rgba(var(--kin-rgb),.28);display:flex;justify-content:center;user-select:none;-webkit-user-select:none}
+.wib-bar canvas{display:block;max-width:100%;height:auto;pointer-events:none}
+.rvbox.anti-sel{user-select:none;-webkit-user-select:none}
+.rvm.sp li{justify-content:space-between}
+.rvm li span.k{display:inline-flex;align-items:center;gap:7px}
+.rvm.sp li b{color:var(--gofun);font-weight:700;text-align:right}
+@media(max-width:480px){.hist-card{padding:20px 16px 18px}.inv-row{flex-wrap:wrap}.inv-act{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.hist-view,.app.hist-mode .pick,.app.hist-mode .card,.app.hist-mode .cart,.app.hist-mode .paywrap{transition-duration:.001ms!important}}
+.dc .link{gap:6px}
+.dc .link svg{width:15px;height:15px;flex:none}
+.dc .row-l{flex-wrap:nowrap}
+
+/* ===== responsif: kalau tidak muat, tombol cukup tampil ikonnya saja ===== */
+.dc{container-type:inline-size;container-name:dcb}
+.hist-card{container-type:inline-size;container-name:hcard}
+.top .back{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-back-co,.btn-bot{flex:none;white-space:nowrap}
+.btn-hist,.dc .link{flex:none}
+@container dcb (max-width:262px){
+ .dc .row{justify-content:center;gap:8px}
+ .dc .row-l{justify-content:center}
+ .dc .btn-hist{margin-left:0}
+ .dc .link svg,.dc .btn-hist svg{display:block;margin:0}
+ .dc .link span,.dc .btn-hist span{display:none}
+ .dc .link,.dc .btn-hist{width:40px;height:40px;min-height:0;padding:0;gap:0;border-radius:50%;justify-content:center}
+ .dc .link svg,.dc .btn-hist svg{width:17px;height:17px}
+}
+@container hcard (max-width:440px){
+ .btn-back-co .lbl,.btn-bot .lbl{display:none}
+ .btn-back-co,.btn-bot{width:38px;height:38px;padding:0;gap:0;justify-content:center}
+ .hist-foot-txt{min-width:0}
+}
+/* keranjang: nama di kiri, harga + tombol hapus rapat di kanan, tidak turun baris */
+.ci{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+.ci>span:first-child{min-width:0;overflow-wrap:anywhere}
+.ci>span:last-child{display:flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ci .x{flex:none;display:grid;place-items:center;padding:0}
+/* tombol Discord: padding rapat supaya Akun / Hapus / Order muat sebaris */
+.dc .link,.dc .btn-hist{padding-left:12px;padding-right:12px}
+.dc .row-l{gap:6px}
+.dc .row{gap:6px}
+@media(min-width:901px){.app{max-width:1260px}}
+/* tombol Bayar nonaktif: kelas .off milik badge diskon ikut menggeser, ratakan lagi */
+.btn.off{margin:0;padding:10px 26px;display:inline-flex;vertical-align:baseline}
+.paywrap .btn.block{display:flex}
+.dc .link,.dc .btn-hist{min-height:40px}
+@media(max-width:900px){.card,.cart{align-self:stretch;width:100%}}
+.ci .x{position:relative;font-size:0;line-height:0;width:28px;height:28px;display:block}
+.ci .x::before,.ci .x::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+.ci .x::after{transform:rotate(-45deg)}
+.ci:hover .x:hover{transform:none}
+.ci .x:hover{transform:rotate(90deg)}
+/* tombol selalu terpusat isinya */
+.btn,.btn-det,.btn-back-co,.btn-bot,.dc .link,.dc .btn-hist,.ci .x,.step button{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.step button,.ci .x{display:grid;place-items:center}
+.dc.warn .row-l{flex-wrap:wrap}
+@media(max-width:420px){
+ .top .back .bt{display:none}
+ .top .back{width:36px;height:36px;justify-content:center;border:1.5px solid rgba(var(--fg-rgb),.2);border-radius:50%}
+ .inv-act .btn-det{padding:6px 11px}
+}
+
+/* ===== pemilih produk per keluarga (OpenAI / Anthropic) + animasi menyebar dari tengah saat awal muat ===== */
+.pick{gap:10px}
+.pgrp{padding:10px;border:1.5px solid color-mix(in srgb,var(--fam) 30%,rgba(var(--fg-rgb),.14));border-radius:20px;background:rgba(var(--fg-rgb),.04);transition:border-color .25s,background .25s}
+.pgrp.has-on{border-color:color-mix(in srgb,var(--fam) 60%,transparent);background:color-mix(in srgb,var(--fam) 6%,rgba(var(--fg-rgb),.04))}
+.pgrp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0;padding:2px 2px;border:0;background:none;color:var(--gofun);text-align:left;cursor:pointer}
+.pgrp-n{display:inline-flex;align-items:center;gap:8px;font:700 13px/1.2 var(--font-body);color:var(--gofun);letter-spacing:.01em}
+.plogo{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--fam) 16%,transparent);color:var(--fam)}
+.plogo svg{width:14px;height:14px;display:block}
+.pgrp .pm{position:relative;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid color-mix(in srgb,var(--fam) 55%,transparent);transition:background .2s,border-color .2s}
+.pgrp .pm::before,.pgrp .pm::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:2px;margin:-1px 0 0 -4.5px;border-radius:2px;background:var(--fam);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.pgrp .pm::after{transform:rotate(90deg)}
+.pgrp.open .pm::after{transform:rotate(0)}
+.pgrp-h:hover .pm{background:color-mix(in srgb,var(--fam) 22%,transparent);border-color:var(--fam)}
+.pgrp-b{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.22,1,.36,1),visibility 0s .3s}
+.pgrp.open .pgrp-b{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s cubic-bezier(.22,1,.36,1)}
+.pgrp-i{min-height:0;overflow:hidden}
+.pgrp-list{display:flex;flex-direction:column;gap:6px;padding:9px 3px 3px}
+.pgrp .pi{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;padding:8px 10px;border:1.5px solid rgba(var(--fg-rgb),.13);border-radius:14px;background:rgba(var(--fg-rgb),.04);color:var(--gofun);text-align:left;font:700 13px/1.25 var(--font-body);cursor:pointer;transition:border-color .22s,background .22s,box-shadow .22s,transform .22s cubic-bezier(.34,1.56,.64,1)}
+.pgrp .pi:hover:not(:disabled){transform:none;background:rgba(var(--fg-rgb),.09);border-color:color-mix(in srgb,var(--fam) 50%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--fam) 14%,transparent)}
+.pgrp .pi:active:not(:disabled){transform:scale(.985)}
+.pgrp .pi.on{border-color:var(--kin);background:rgba(var(--kin-rgb),.14);box-shadow:0 0 0 2px rgba(var(--kin-rgb),.14)}
+.pgrp .pi:disabled{opacity:.44;cursor:not-allowed}
+.ptier{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 6px;border-radius:10px;background:color-mix(in srgb,var(--fam) 16%,transparent);border:1px solid color-mix(in srgb,var(--fam) 34%,transparent);color:var(--fam);font:700 12.5px/1 var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;transition:background .22s,border-color .22s,color .22s}
+.pgrp .pi.on .ptier{background:var(--fam);border-color:var(--fam);color:#111722}
+html[data-theme]:not([data-theme="jepang"]) .pgrp .pi.on .ptier{color:#fff}
+.pmeta{min-width:0;display:flex;flex-direction:column;gap:1px}
+.pprice{font:700 13px/1.25 var(--font-body);color:var(--gofun);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pprice small{display:inline;margin:0;color:var(--nezumi);font:400 11px var(--font-body)}
+.pstat{display:block;margin:0;color:var(--nezumi);font:400 11.5px/1.25 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pstat.live{color:var(--wakatake);font-weight:500}
+.pgrp .pi .q{min-width:24px;padding:2px 7px;font-size:11.5px}
+
+/* animasi awal: menyebar dari tengah ke atas (keluarga atas) dan ke bawah (keluarga bawah) */
+.pick .ptitle.in{animation:pickTitleIn .44s cubic-bezier(.22,1,.36,1) .14s backwards}
+.pgrp.in{animation:pickGrpIn .52s cubic-bezier(.22,1,.36,1) var(--gd,0ms) backwards}
+.pgrp .pi.in{animation:pickItemIn .52s cubic-bezier(.22,1,.36,1) var(--fd,0ms) backwards}
+@keyframes pickTitleIn{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+@keyframes pickGrpIn{from{opacity:0;transform:translate3d(0,var(--gy,0px),0) scale(.95)}to{opacity:1;transform:none}}
+@keyframes pickItemIn{from{opacity:0;transform:translate3d(0,var(--fy,0px),0) scale(.93)}to{opacity:1;transform:none}}
+
+@media(max-width:900px){
+ .pick{gap:10px}
+ .pgrp .pi{padding:8px 10px}
+ .pgrp .pi .q{display:inline-block}
+ .pgrp .pstat{display:block}
+}
+@media(max-width:600px){
+ .pick{grid-template-columns:1fr;gap:8px}
+ .pgrp{padding:9px}
+ .pgrp-h{padding:1px 2px}
+ .pgrp-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 3px 3px}
+ .pgrp .pi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 6px;text-align:center}
+ .ptier{width:100%;min-height:26px;font-size:12px}
+ .pmeta{align-items:center;width:100%}
+ .pprice{font-size:11.5px}
+ .pprice small,.pgrp .pstat{display:none}
+ .pgrp .pi .q{position:absolute;top:4px;right:4px;min-width:18px;padding:1px 5px;font-size:10px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+ .pgrp .pi.in{animation-name:pickItemInMob}
+ @keyframes pickItemInMob{from{opacity:0;transform:translate3d(var(--fx,0px),var(--fym,0px),0) scale(.92)}to{opacity:1;transform:none}}
+}
+ @media(prefers-reduced-motion:reduce){
+  .pick .ptitle.in,.pgrp.in,.pgrp .pi.in{animation:none!important}
+  .pgrp-b,.pgrp .pm::after{transition:none!important}
+ }
+.rech-box{margin-top:14px;padding:12px 13px;border-radius:14px;background:rgba(var(--kin-rgb),.08);border:1px solid rgba(var(--kin-rgb),.28)}
+.rech-box label{display:block;font:700 12.5px/1.3 var(--font-body);color:var(--gofun);margin-bottom:6px}
+.rech-box input{width:100%;height:38px;padding:0 11px;border-radius:10px;border:1.5px solid rgba(var(--fg-rgb),.22);background:rgba(0,0,0,.22);color:var(--gofun);font:500 13px/1 var(--font-mono)}
+.rech-box input:focus-visible{outline:2px solid var(--kin);outline-offset:2px}
+.rech-box input:user-invalid{border-color:var(--shu)}
+.rech-box input:user-valid{border-color:var(--wakatake)}
+.rech-hint{margin:6px 0 0;font:400 11.5px/1.4 var(--font-body);color:var(--nezumi)}
+
+/* ===== QRIS Bayar Mandiri (1 layar fixed 2 kolom di desktop, tanpa scroll) ===== */
+.app.solo.qris-wide{display:flex;flex-direction:column;height:100svh;max-height:100svh;overflow:hidden;max-width:960px}
+.app.solo.qris-wide .card{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:20px 24px}
+.qr-split{display:grid;grid-template-columns:minmax(265px,330px) minmax(0,1fr);gap:24px;align-items:center}
+.qr-box{display:grid;justify-items:center;gap:10px;margin:0;padding:16px 14px;border:2px dashed var(--kin-dim);border-radius:20px;background:rgba(var(--fg-rgb),.04);text-align:center}
+.qr-merch{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(var(--kin-rgb),.15);color:var(--kin);font:700 12px/1.2 var(--font-body);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qr-merch svg{width:14px;height:14px;flex:none}
+.qr-canvas-wrap{padding:10px;border-radius:16px;background:#FFFFFF;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.qr-canvas-wrap canvas{display:block;width:clamp(165px,27vh,220px);height:auto;image-rendering:pixelated}
+.qr-amt{font:400 clamp(24px,3.2vw,30px)/1.1 var(--font-display);font-variant-numeric:tabular-nums;color:var(--gofun);letter-spacing:.01em}
+.qr-amt .qr-u{color:var(--kin);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.qr-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.qr-btns .btn{min-height:38px;padding:7px 12px;font-size:12.5px;flex:1 1 115px}
+.qr-right{display:flex;flex-direction:column;gap:10px;min-width:0}
+.qr-head{display:flex;align-items:center;gap:12px}
+.qr-head .ico{width:42px;height:42px;margin:0;flex:none}
+.qr-head .ico svg{width:20px;height:20px}
+.qr-head h1{margin:0;font-size:clamp(19px,2.4vw,24px);line-height:1.2}
+.qr-head .sub{margin:2px 0 0;font-size:12.5px;line-height:1.4}
+.qr-right .cd{margin:0;padding:10px 14px}
+.qr-right .cd b{font-size:24px}
+.qr-right dl.rows{margin:0}
+.qr-right dl.rows div{padding:6px 0}
+.qr-right .note{margin:0;padding:8px 12px;font-size:12.5px;line-height:1.45}
+.qr-right .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.qr-right .actions .btn{min-height:44px;padding:8px 14px;font-size:13.5px}
+@media(max-width:900px){
+ .app.solo.qris-wide{height:auto;max-height:none;overflow:visible;max-width:560px}
+ .app.solo.qris-wide .card{overflow:visible;padding:18px 16px}
+ .qr-split{grid-template-columns:1fr;gap:14px}
+ .qr-canvas-wrap canvas{width:min(220px,62vw)}
+ .qr-right .actions{grid-template-columns:1fr}
+}
+
+/* ===== Halaman lunas / status ringkas (non-scrollable 1 layar desktop) ===== */
+.app.solo.paid-fit{display:flex;flex-direction:column;height:100svh;max-height:100svh;overflow:hidden;max-width:560px;padding-bottom:14px}
+.app.solo.paid-fit .top{flex:none;padding-bottom:8px}
+.app.solo.paid-fit .card{margin:auto 0;padding:18px 22px;overflow:hidden}
+.app.solo.paid-fit .ico{width:44px;height:44px;margin:0 auto 8px}
+.app.solo.paid-fit .ico svg{width:22px;height:22px}
+.app.solo.paid-fit h1{margin:4px 0 3px;font-size:clamp(20px,3vw,24px)}
+.app.solo.paid-fit .sub{margin:0 0 10px;font-size:13px;line-height:1.4}
+.app.solo.paid-fit dl.rows div{padding:5px 0;font-size:13.5px}
+.app.solo.paid-fit dl.rows dt{font-size:13px}
+.app.solo.paid-fit dl.rows dd.big{font-size:17px}
+.app.solo.paid-fit .note{margin:10px 0 0;padding:8px 12px;font-size:12.5px;line-height:1.4}
+.app.solo.paid-fit .guest-acts{margin-top:10px;gap:8px}
+.app.solo.paid-fit .guest-btn{min-height:38px;padding:6px 10px;font-size:12px}
+.app.solo.paid-fit .actions{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.app.solo.paid-fit .actions .btn{min-height:42px;padding:8px 14px;font-size:13.5px}
+.app.solo.paid-fit .actions > :only-child{grid-column:1 / -1}
+@media(max-width:540px),(max-height:580px){
+ .app.solo.paid-fit{height:auto;max-height:none;overflow:visible}
+ .app.solo.paid-fit .card{overflow:visible;margin:0}
+ .app.solo.paid-fit .actions{grid-template-columns:1fr}
+}
+
+/* ===== Mode Pembayaran LN (USD / QRIS Cross-Border) ===== */
+.top-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mode-sw{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1.5px solid rgba(var(--fg-rgb),.22);border-radius:999px;background:rgba(var(--fg-rgb),.06)}
+.mode-sw button{min-height:30px;padding:4px 11px;border:0;border-radius:999px;background:transparent;color:var(--nezumi);font:700 12px/1 var(--font-body);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.mode-sw button:hover{color:var(--gofun)}
+.mode-sw button.on{background:var(--kin);color:#111722}
+html[data-theme]:not([data-theme="jepang"]) .mode-sw button.on{color:#fff}
+.app.solo .mode-sw,.app.hist-mode .mode-sw{display:none}
+.ln-badge{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 10px;border-radius:999px;background:rgba(var(--kin-rgb),.16);color:var(--kin);font:700 12px var(--font-mono);vertical-align:middle}
+.qr-usd{padding:4px 11px;border-radius:999px;background:rgba(var(--kin-rgb),.14);color:var(--kin);font:700 12.5px/1.2 var(--font-mono)}
+.total-sub{display:block;font:500 11.5px/1.2 var(--font-mono);color:var(--nezumi);margin-top:2px;text-align:right}
+@media(max-width:420px){
+ .mode-sw button{padding:4px 8px;font-size:11.5px}
+}
+.gr-bar{margin:14px 0 0;padding:10px 12px;border-radius:16px;background:rgba(var(--kin-rgb),.08);border:1px solid rgba(var(--kin-rgb),.28)}
+.gr-lbl{display:block;margin-bottom:7px;font:700 11.5px/1.2 var(--font-body);letter-spacing:.05em;text-transform:uppercase;color:var(--kin)}
+.gr-list{display:flex;flex-wrap:wrap;gap:6px}
+.gr-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1.5px solid rgba(var(--fg-rgb),.2);border-radius:999px;background:rgba(var(--fg-rgb),.05);color:var(--gofun);font:700 12px/1.1 var(--font-body);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.gr-pill:hover:not(:disabled){border-color:var(--wakatake);background:rgba(93,172,129,.12)}
+.gr-pill.on{background:var(--wakatake);border-color:var(--wakatake);color:#fff}
+.gr-pill:disabled{opacity:.42;cursor:not-allowed}
+.gr-tag{display:inline-block;margin-left:7px;padding:2px 9px;border-radius:999px;background:var(--wakatake);color:#fff;font:700 11px/1.3 var(--font-body);vertical-align:middle}
+
+/* ===== pemilih paket: kisi ubin ringkas, tanpa scroll ===== */
+@keyframes pickItemInTile{from{opacity:0;transform:translate3d(var(--fx,0px),var(--fym,0px),0) scale(.92)}to{opacity:1;transform:none}}
+.pick{gap:8px}
+.pgrp{padding:9px 10px 10px}
+.pgrp-h{padding:1px 2px}
+.pgrp-list{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:6px;padding:9px 0 1px}
+.pgrp .pi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 4px 8px;text-align:center;border-radius:12px}
+.pgrp .pi .ptier{width:100%;min-height:24px;padding:3px 4px;font-size:12px}
+.pgrp .pi .pmeta{align-items:center;width:100%;gap:1px}
+.pgrp .pi .pprice{font-size:12.5px}
+.pgrp .pi .pprice small{display:none}
+.pgrp .pi .pstat{display:block;font-size:10.5px}
+.pgrp .pi .q{position:absolute;top:-6px;right:-5px;min-width:18px;padding:1px 5px;font-size:10px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pgrp .pi.in{animation-name:pickItemInTile}
+@media(min-width:601px) and (max-width:900px){
+  .pick .pgrp:last-child:nth-child(4){grid-column:1/-1}
+}
+/* kolom recharge: key akun yang login terisi otomatis dan disamarkan */
+.rech-lock{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 6px 0 11px;border-radius:10px;border:1.5px solid rgba(var(--kin-rgb),.4);background:rgba(0,0,0,.22)}
+.rech-lock .rech-ic{flex:none;color:var(--kin);font-size:14px;line-height:1}
+.rech-lock code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px/1 var(--font-mono);color:var(--gofun);letter-spacing:.02em}
+.rech-chg{flex:none;height:28px;padding:0 12px;border:1px solid rgba(var(--fg-rgb),.28);border-radius:999px;background:rgba(var(--fg-rgb),.06);color:var(--gofun);font:600 12px/1 var(--font-body);cursor:pointer;transition:background .18s,border-color .18s}
+.rech-chg:hover{background:rgba(var(--fg-rgb),.14);border-color:var(--kin)}
+.rech-chg:focus-visible{outline:2px solid var(--kin);outline-offset:2px}
+.rech-box.locked .rech-hint{margin-top:8px}
+
+/* ===== keranjang: daftar item scroll sendiri, Discord/Telegram + Total + Bayar selalu terlihat (desktop) ===== */
+@media(min-width:901px) and (min-height:660px){
+  .app{height:100svh;min-height:0}
+  .cart{align-self:stretch;min-height:0;max-height:100%;display:flex;flex-direction:column;overflow:hidden;justify-content:flex-start}
+  .cart>*{flex:none}
+  .cart .panel{flex:0 1 auto;min-height:0;overflow-y:auto;padding:2px 14px;scrollbar-width:thin;scrollbar-color:rgba(var(--fg-rgb),.3) transparent;overscroll-behavior:contain}
+  .cart .ci{padding:9px 0}
+  .cart .dc{margin-top:10px}
+  .cart .foot{margin:8px 0 0}
+  .paywrap{align-self:end;padding-top:10px;border-top:1px solid rgba(var(--kin-rgb),.22)}
+}
+
+/* ===== item keranjang: satu baris ke samping (judul + tag singkat + subtotal + hapus), qty x harga di bawahnya ===== */
+.ci{gap:8px;padding:8px 0}
+.ci-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ci-t{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap}
+.ci-t b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci-t .gr-tag{flex:none;margin-left:0;padding:1px 7px;font-size:10.5px;white-space:nowrap}
+.ci-main small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-r{flex:none;display:flex;align-items:center;gap:8px}
+.ci-sub{white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="/js/qrcode.js"></script>
+</head>
+<body>
+<div class="jp-bg" id="jpBg" aria-hidden="true">
+  <div class="wv" id="jpWv"></div>
+  <div class="sun"></div>
+  <div class="orb"></div><div class="orb o2"></div>
+  <svg class="mt" viewBox="0 0 1200 300" preserveAspectRatio="none" focusable="false">
+    <path d="M0 300V210L140 150l90 56 120-96 130 110 110-70 150 90 120-84 140 70 80-50 120 70v94z" fill="#EEEADF" opacity=".028"/>
+    <path d="M0 300V250L180 196l110 46 140-70 160 76 120-44 170 60 130-50 190 56v80z" fill="#EEEADF" opacity=".038"/>
+    <path d="M0 300V276l200-34 160 30 200-44 180 40 220-30 240 34v28z" fill="#C9A24A" opacity=".05"/>
+  </svg>
+  <span class="kj">支払</span>
+  <div id="jpPts"></div>
+</div>
+<script>
+(function(){
+  try{
+    var wv=document.getElementById('jpWv');
+    if(wv)wv.style.setProperty('--wave','url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20' fill='none' stroke='#C9A24A' stroke-opacity='.17'><circle cx='20' cy='20' r='20'/><circle cx='20' cy='20' r='15'/><circle cx='20' cy='20' r='10'/><circle cx='20' cy='20' r='5'/><circle cx='0' cy='10' r='10'/><circle cx='0' cy='10' r='5'/><circle cx='40' cy='10' r='10'/><circle cx='40' cy='10' r='5'/></svg>")+'")');
+    var pe=document.getElementById('jpPts'),h='',q;
+    if(pe&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      for(q=0;q<14;q++){h+="<i class='pt "+(q%3?'pk':'au')+"' style='left:"+(q*7.2+Math.random()*4).toFixed(1)+"%;--s:"+(9+Math.random()*9).toFixed(0)+"px;--d:"+(-Math.random()*10).toFixed(2)+"s;--t:"+(7+Math.random()*6).toFixed(2)+"s;--x:"+(-70+Math.random()*140).toFixed(0)+"px'></i>";}
+      pe.innerHTML=h;
+    }
+  }catch(e){}
+})();
+</script>
+
+<div class="app" id="app">
+  <header class="top"><a class="brand" href="/">router<span>.</span>thhj</a><div class="top-r"><div class="mode-sw" id="modeSw" role="group" aria-label="Metode bayar" hidden><button type="button" data-mode="local" id="modeLocal">IDR</button><button type="button" data-mode="ln" id="modeLn">USD (LN)</button></div><a class="back" id="back" href="/?akun=invoice">Invoice</a></div><div class="pend" id="pend" hidden></div></header>
+  <nav class="side pick" id="pick" aria-label="Pilih produk"></nav>
+  <section class="card" id="card" aria-live="polite"><div class="skel"></div><div class="skel"></div><div class="skel"></div></section>
+  <aside class="side cart" id="cart"></aside>
+  <div class="paywrap" id="pay"></div>
+  <section class="hist-view" id="histView" aria-live="polite"></section>
+</div>
+<div class="modal" id="modal" role="alertdialog" aria-modal="true" aria-hidden="true"><div class="mbox" id="mbox"></div></div>
+
+<script>
+(function(){
+'use strict';
+var q = new URLSearchParams(location.search);
+var PID = q.get('p') || '', TOKEN = (q.get('t') || '').trim(), CANCELLED = q.get('batal') === '1';
+var RK_KEY = 'rt_rech';
+var RECH_RE = /^sk-st-[A-Za-z0-9]{24,64}$/;
+var rechargeKey = (function(){
+  var fromUrl = (q.get('recharge') || '').trim();
+  if(RECH_RE.test(fromUrl)){
+    try{ sessionStorage.setItem(RK_KEY, fromUrl); }catch(e){}
+    try{ q.delete('recharge'); var qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); }catch(e){}
+    return fromUrl;
+  }
+  try{ var sv = (sessionStorage.getItem(RK_KEY) || '').trim(); return RECH_RE.test(sv) ? sv : ''; }catch(e){ return ''; }
+})();
+function setRechargeKey(v){
+  rechargeKey = String(v || '').trim();
+  try{ if(RECH_RE.test(rechargeKey)) sessionStorage.setItem(RK_KEY, rechargeKey); else sessionStorage.removeItem(RK_KEY); }catch(e){}
+}
+var tgWa = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+var tgInitData = (tgWa && typeof tgWa.initData === 'string') ? tgWa.initData : '';
+var isTgApp = !!(tgWa && tgInitData);
+function apiHeaders(extra){
+  var h = Object.assign({}, extra || {});
+  if(tgInitData) h['X-Telegram-Init-Data'] = tgInitData;
+  return h;
+}
+function openExt(url){
+  var u = safeHttps(url); if(!u) return;
+  if(isTgApp){
+    try{
+      if(/^https:\/\/t\.me\//i.test(u) && typeof tgWa.openTelegramLink === 'function'){ tgWa.openTelegramLink(u); return; }
+      if(typeof tgWa.openLink === 'function'){ tgWa.openLink(u); return; }
+    }catch(e){}
+  }
+  try{ window.open(u, '_blank', 'noopener'); }catch(e){ location.href = u; }
+}
+if(isTgApp){
+  document.documentElement.classList.add('tg-app');
+  try{ tgWa.ready(); tgWa.expand(); }catch(e){}
+  try{
+    var konBg = getComputedStyle(document.documentElement).getPropertyValue('--kon').trim() || '#0F1D44';
+    if(/^#[0-9a-f]{3,8}$/i.test(konBg)){
+      if(typeof tgWa.setHeaderColor === 'function') tgWa.setHeaderColor(konBg);
+      if(typeof tgWa.setBackgroundColor === 'function') tgWa.setBackgroundColor(konBg);
+    }
+  }catch(e){}
+}
+var card = document.getElementById('card');
+var PAY_OFF = false;
+function safeHttps(u){ return typeof u === 'string' && /^https:\/\//i.test(u) ? u : ''; }
+var app = document.getElementById('app'), pickEl = document.getElementById('pick'), cartEl = document.getElementById('cart'), payEl = document.getElementById('pay'), modal = document.getElementById('modal');
+var LS = 'rt_orders', cartQ = {}, autoId = '', active = PID, prevQ = {}, lastAmt = 0, pickAnimated = false, pgrpPref = {};
+var PM_KEY = 'rt_pay_mode';
+var payMode = (function(){
+  var pm = (q.get('mode') || q.get('currency') || '').toLowerCase();
+  if(pm === 'ln' || pm === 'usd' || pm === 'intl') return 'ln';
+  if(pm === 'local' || pm === 'idr') return 'local';
+  try{ if(sessionStorage.getItem(PM_KEY) === 'ln') return 'ln'; }catch(e){}
+  return 'local';
+})();
+var modeSwEl = document.getElementById('modeSw'), modeLocalBtn = document.getElementById('modeLocal'), modeLnBtn = document.getElementById('modeLn');
+var histEl = document.getElementById('histView'), viewMode = 'checkout', wibTimer = 0, histData = [], histState = 'load';
+/* st.qty = total key semua produk di keranjang; st.notice = membuka popup (dipakai blok Discord) */
+var st = { quote:null, busy:false, get qty(){ return totalQty(); }, get notice(){ return ''; }, set notice(v){ if(v) openModal('bad', t('notice'), v); } };
+if(TOKEN || CANCELLED) app.classList.add('solo');
+
+/* ---------- bahasa (ikut pilihan di index.html) ---------- */
+/* Urutan kunci yang dicek di localStorage/sessionStorage. Sesuaikan dengan kunci yang dipakai index.html. */
+var LANG_KEYS = ['thhj-lang', 'lang', 'thhj-language', 'rt_lang'];
+function detectLang(){
+  var v = (q.get('lang') || '').toLowerCase();
+  if(!v){ try{ for(var i = 0; i < LANG_KEYS.length && !v; i++) v = localStorage.getItem(LANG_KEYS[i]) || sessionStorage.getItem(LANG_KEYS[i]) || ''; }catch(e){} }
+  if(!v && isTgApp && tgWa.initDataUnsafe && tgWa.initDataUnsafe.user && tgWa.initDataUnsafe.user.language_code){
+    v = String(tgWa.initDataUnsafe.user.language_code);
+  }
+  v = String(v).replace(/["'\s]/g, '').toLowerCase();
+  return v.indexOf('id') === 0 ? 'id' : 'en';
+}
+var LANG = detectLang();
+
+var D = {
+id:{
+  title:'Bayar - router.thhj', back:'Invoice', home:'Kembali ke beranda',
+  pick:'Pilih produk', cart:'Keranjang', kick:'Checkout',
+  lead:'API key dikirim otomatis setelah pembayaran lunas.',
+  price:'Harga', per:'/ key', save:function(v){ return 'Hemat ' + v.n + '%'; },
+  stock:'Stok', keys:function(v){ return fmtN(v.n) + ' key'; }, stk:function(v){ return fmtN(v.n) + ' stok'; }, soldout:'Habis', sold_s:'habis', closed:'ditutup',
+  due:'Jatuh tempo', mins:function(v){ return v.n + ' Menit'; },
+  out_open:'Stok sedang habis. Coba produk lain.', out_closed:'Produk ini sedang ditutup sementara.',
+  add:'Tambah ke keranjang', qty:'Jumlah key', dec:'Kurangi', inc:'Tambah', rm:'Hapus',
+  hint:function(v){ return 'maksimal ' + v.max + ' key &middot; subtotal ' + v.sub; },
+  empty:'Belum ada produk. Pilih produk lalu tambahkan ke keranjang.',
+  foot:'Pembayaran QRIS otomatis diproses langsung oleh sistem kami. Key masuk otomatis setelah lunas.',
+  total:function(v){ return 'Total &middot; ' + v.n + ' key'; }, more:'Rincian', total_aria:'Lihat rincian pesanan',
+  pay_off:'Tak tersedia untuk sementara', pay_none:'Pilih produk dulu', pay_dc:'Authorize Discord dulu',
+  pay_min:function(v){ return 'Minimal ' + v.x; }, pay_go:function(v){ return 'Bayar ' + v.x; }, paying:'Membuat QRIS\u2026',
+  ok:'Mengerti', close:'Tutup', notice:'Perhatian', success:'Berhasil',
+  rv_title:'Ringkasan pesanan', rv_sub:function(v){ return v.p + ' produk &middot; ' + v.k + ' key'; },
+  rv_total:'Total bayar', rv_save:function(v){ return 'Kamu hemat ' + v.x; },
+  rv_due:function(v){ return 'Batas bayar ' + v.n + ' menit sejak klik Bayar'; }, rv_qris:'Pembayaran QRIS instan (+ kode unik otomatis)',
+  price_chg:'Harga berubah', price_chg_b:'Cek total, lalu tekan Bayar lagi untuk menyetujui.',
+  stock_chg:'Stok berubah', stock_chg_b:'Stok berubah.',
+  pay_fail:'Pembayaran belum bisa dibuat', pay_fail_off:'Tidak bisa terhubung. Cek koneksi lalu coba lagi.', pay_fail_x:'Terjadi kesalahan. Coba lagi.',
+  /* Discord */
+  dc_ok_t:function(v){ return 'Discord ter-authorize: ' + v.name; },
+  dc_ok_need:'Invoice dan file key order ini dikirim otomatis oleh bot ke DM Discord-mu setelah lunas.',
+  dc_ok_info:function(v){ return 'Semua order akan dikirim ke DM Discord-mu.'; },
+  dc_saved:'Izin tersimpan di browser ini, jadi pembelian berikutnya tidak perlu Authorize lagi.',
+  dc_switch:'Ganti akun', dc_revoke:'Cabut izin',
+  dc_dm_t:function(v){ return 'Bot belum bisa mengirim DM ke ' + v.name; }, dc_dm_name:'akun Discord-mu',
+  dc_dm_b:function(v){ return 'Buka pengaturan privasi Discord, aktifkan <b>Pesan langsung dari anggota server</b>' + (v.invite ? ', atau gabung ke server kami' : '') + ', lalu tekan Tes kirim.'; },
+  dc_test:'Tes kirim', dc_join:'Gabung server', dc_sending:'Mengirim\u2026',
+  dc_need_t:function(v){ return 'Order di atas ' + v.over + ' key dikirim lewat Discord'; },
+  dc_need_b:'Invoice dan file key dikirim otomatis oleh bot ke DM Discord-mu. Tekan <b>Authorize Discord</b> untuk memberi izin, cukup sekali.',
+  dc_perm:function(v){ return 'Izin yang diminta: melihat username-mu' + (v.joins ? ' dan bergabung ke server kami agar bot bisa mengirim DM' : '') + '. Kami tidak membaca pesanmu.'; },
+  dc_auth:'Authorize Discord',
+  dc_more_t:function(v){ return 'Mau beli lebih dari ' + v.over + ' key?'; }, dc_more_b:'Authorize Discord dulu, key dikirim lewat DM.',
+  dc_rejected:'DM masih ditolak Discord. Cek pengaturan privasimu, lalu coba lagi.', dc_many:'Terlalu banyak percobaan. Tunggu sebentar.',
+  fl_ok:'Discord ter-authorize. DM tes sudah dikirim ke akunmu.',
+  fl_dm:'Discord ter-authorize, tapi bot belum bisa mengirim DM. Ikuti langkah di panel Keranjang, lalu tekan Tes kirim.',
+  fl_denied:function(v){ return 'Authorize dibatalkan. Order di atas ' + v.over + ' key membutuhkannya.'; },
+  fl_err:function(v){ return 'Authorize Discord gagal. Coba lagi.' + (v.why ? ' (kode: ' + v.why + ')' : ''); },
+  /* timer + pesanan tertunda */
+  pend_t:'Pesanan menunggu pembayaran', pend_s:'Sisa waktu bayar', pend_go:'Lanjutkan', cd_label:'Sisa waktu bayar',
+  /* status order */
+  prod:'Produk', qty_s:'Jumlah', total_s:'Total', invoice:'Invoice',
+  paid_t:'Pembayaran berhasil',
+  paid_short:function(v){ return v.d + ' dari ' + v.q + ' key sudah masuk. Sisanya menyusul otomatis begitu stok diisi.'; },
+  paid_full:'Pembayaran lunas. Simpan key sekarang atau cek kapan saja di menu Invoice.', paid_dc:'Invoice dan key dikirim ke DM Discord-mu.',
+  dc_sent:'Invoice dan file key sudah dikirim ke <b>DM Discord</b>-mu. Butuh lagi? Ketik <b>/keys</b> di bot dan isi nomor invoice.',
+  dc_pend_short:'File key dikirim ke DM Discord begitu semua key lengkap.', dc_pend:'Sedang mengirim invoice dan file key ke DM Discord-mu\u2026',
+  dc_pend_tail:' Kalau belum sampai, ketik <b>/keys</b> di bot Discord dan isi nomor invoice.',
+  stored:'Order di bawah 50 key tersimpan di browser ini. Pilih download, login ke /account, salin key, atau buka detail Invoice.',
+  g_dl:'Download .txt', g_acc:'Login /account', g_copy:'Salin key', g_copied:'Key disalin!',
+  g_copy_fail:'Gagal menyalin ke clipboard.',
+  g_decrypt_err:'Key gagal didekripsi dari server (kunci enkripsi lokal tidak cocok dengan data order ini).',
+  g_keys_pending:'Key belum siap dimuat. Tekan Muat ulang untuk mencoba lagi.',
+  g_retry:'Muat ulang',
+  dc_unlinked_b:'Akun Discord untuk pesanan ini sudah diputus. Hubungkan kembali Discord untuk melanjutkan pembayaran.',
+  pend_gone:'Pesanan ini sudah kedaluwarsa, dibatalkan, atau sudah lunas.',
+  view_keys:'Cek detail invoice',
+  verify_t:'Menunggu pembayaran QRIS',
+  verify_b:'Scan kode QR di bawah memakai GoPay, DANA, OVO, ShopeePay, BCA, atau aplikasi bank/e-wallet mana saja. Halaman ini otomatis ter-update setelah pembayaran masuk.',
+  qris_title:'Scan QRIS untuk membayar',
+  qris_copy:'Salin nominal',
+  qris_copied:'Nominal disalin!',
+  qris_dl:'Simpan QR (.png)',
+  qris_check:'Cek status',
+  qris_base:'Subtotal produk',
+  qris_unique:'Kode unik',
+  qris_exact_note:'Nominal QRIS sudah terkunci otomatis sampai digit kode unik. Jangan ubah nominal saat membayar.',
+  canc_t:'Pembayaran dibatalkan',
+  canc_b:function(v){ return 'Kamu menutup halaman pembayaran. Key masih kami tahan sampai pukul ' + v.c + '. Lanjut bayar, atau batalkan order untuk melepas key lebih cepat.'; },
+  wait_b:function(v){ return 'Kalau kamu sudah membayar, tunggu sebentar. Halaman ini diperbarui otomatis. Batas pembayaran pukul ' + v.c + '.'; },
+  go_pay:'Lanjut bayar', cancel:'Batalkan order', cancelling:'Membatalkan\u2026',
+  exp_t:'Waktu pembayaran habis', exp_b:'Order ini sudah melewati batas waktu. Key yang ditahan sudah dilepas. Kalau kamu sempat membayar, hubungi admin dengan menyertakan nomor invoice.',
+  cx_t:'Order dibatalkan', cx_b:'Key yang ditahan sudah dilepas. Kamu bisa membuat order baru kapan saja.',
+  fx_t:'Order gagal', fx_b:'Order ini tidak bisa diproses. Kalau kamu sempat membayar, hubungi admin dengan menyertakan nomor invoice.',
+  na_t:'Order tidak aktif', na_b:'Status order: ', buy_again:'Beli lagi',
+  closed_t:'Checkout sedang ditutup', load_t:'Halaman belum bisa dimuat', retry_b:'Coba lagi beberapa saat lagi.',
+  nf_t:'Order tidak ditemukan', nf_b:'Link ini tidak valid atau order sudah tidak ada.', conn_b:'Periksa koneksi, lalu muat ulang halaman ini.',
+  lb_acc:'Akun', lb_perm:'Hapus', lb_ord:'Order',
+  rv_ask_t:'Hapus izin Discord?', rv_ask_b:'Akun Discord ini akan diputus dari browser ini. Key tidak akan dikirim ke DM Discord ini lagi, dan invoice serta riwayat order tidak bisa dilihat sampai kamu authorize ulang.', rv_yes:'Ya, hapus', rv_no:'Batal',
+  hist_need:'Authorize Discord atau hubungkan Telegram dulu untuk melihat riwayat order.', hist_load:'Memuat riwayat\u2026', hist_err:'Riwayat belum bisa dimuat. Coba lagi sebentar.',
+  hist_btn:'Riwayat order',
+  hist_title:'Riwayat Order',
+  hist_sub:'Daftar transaksi terbaru akun ini.',
+  hist_back:'Checkout',
+  hist_detail:'Detail',
+  hist_empty:'Belum ada riwayat pesanan untuk akun Discord ini.',
+  st_paid:'Lunas', st_pending:'Pending', st_expired:'Dibatalkan',
+  inv_title:'Detail Invoice',
+  inv_paid_at:'Waktu pelunasan',
+  inv_created_at:'Waktu dibuat',
+  inv_method:'Metode bayar',
+  inv_total:'Total dibayar',
+  bot_title:'Cek key & status bot Discord',
+  bot_sub:'Buka profil bot untuk slash command /keys atau pastikan bot aktif.',
+  bot_cta:'Buka Bot Discord',
+  /* Telegram */
+  tg_ok_t:function(v){ return 'Telegram tertaut: ' + v.name; },
+  tg_ok_b:function(v){ return 'Tertaut ke bot @' + v.bot + (v.id ? ' &middot; athhj ID <b>' + v.id + '</b>' : '') + '. Wajib untuk verifikasi OTP /order &amp; /keys.'; },
+  tg_t:'Tautkan Telegram (Opsional)',
+  tg_b:'Opsional: hubungkan bot Telegram jika ingin memakai /order & /keys dengan OTP di Telegram.',
+  tg_auth:'Hubungkan Telegram', tg_open:'Buka Telegram', tg_bot:'Buka Bot Telegram',
+  tg_pend:function(v){ return 'Tekan <b>Start</b> di bot atau kirim: <code>' + v.cmd + '</code>'; },
+  tg_check:'Cek status', tg_unlink:'Putus', tg_sending:'Membuat\u2026', tg_fail:'Gagal membuat tautan Telegram.',
+  tg_rv_t:'Putuskan tautan Telegram?', tg_rv_b:'Akun Telegram ini akan dilepas dari browser. Fitur OTP /order dan /keys tidak aktif sampai ditautkan kembali.',
+  tg_fl_ok:'Telegram berhasil ditautkan.',
+  tg_fl_err:function(v){ return 'Tautan Telegram gagal. Coba lagi.' + (v.why ? ' (kode: ' + v.why + ')' : ''); },
+  /* LN / International Cross-Border */
+  mode_aria:'Mata uang pembayaran', mode_local:'IDR', mode_ln:'USD (LN)',
+  kick_ln:'Checkout · International (LN)',
+  foot_ln:'Pembayaran LN memakai QRIS Cross-Border (Malaysia DuitNow, Singapura NETS/PayNow, Thailand PromptPay, Jepang JPQR) dan otomatis terkonfirmasi ke IDR.',
+  rv_qris_ln:function(v){ return 'QRIS Cross-Border (kurs ' + v.rate + '/$ + kode unik otomatis)'; },
+  ln_rate_lbl:'Kurs LN',
+  ln_usd_lbl:'Tagihan USD',
+  verify_ln_t:'Menunggu QRIS Cross-Border (LN)',
+  verify_ln_b:'Scan kode QR menggunakan aplikasi bank/e-wallet internasional yang mendukung QRIS Cross-Border (Malaysia DuitNow, Singapura NETS/PayNow, Thailand PromptPay, Jepang JPQR) atau e-wallet Indonesia. Saldo terpotong otomatis sesuai kurs bank pengirim.',
+  qris_ln_note:'QRIS ditagihkan dalam IDR agar auto-confirm berjalan otomatis. Nominal akhir di aplikasi luar negeri mengikuti kurs bank pengirim.',
+  grosir_lbl:'Harga Grosir', grosir_tag:'Grosir', grosir_min:function(v){ return 'Min. ' + v.n + ' key'; }
+},
+en:{
+  title:'Pay - router.thhj', back:'Invoice', home:'Back to home',
+  pick:'Choose a product', cart:'Cart', kick:'Checkout',
+  lead:'Your API key is delivered automatically once payment is complete.',
+  price:'Price', per:'/ key', save:function(v){ return 'Save ' + v.n + '%'; },
+  stock:'Stock', keys:function(v){ return fmtN(v.n) + (v.n === 1 ? ' key' : ' keys'); }, stk:function(v){ return fmtN(v.n) + ' in stock'; }, soldout:'Sold out', sold_s:'sold out', closed:'closed',
+  due:'Due in', mins:function(v){ return v.n + ' Minutes'; },
+  out_open:'Out of stock right now. Try another product.', out_closed:'This product is temporarily closed.',
+  add:'Add to cart', qty:'Number of keys', dec:'Decrease', inc:'Increase', rm:'Remove',
+  hint:function(v){ return 'max ' + v.max + (v.max === 1 ? ' key' : ' keys') + ' &middot; subtotal ' + v.sub; },
+  empty:'Nothing here yet. Pick a product and add it to your cart.',
+  foot:'QRIS payments are verified directly by our gateway. Keys arrive automatically once paid.',
+  total:function(v){ return 'Total &middot; ' + v.n + (v.n === 1 ? ' key' : ' keys'); }, more:'Details', total_aria:'View order details',
+  pay_off:'Temporarily unavailable', pay_none:'Pick a product first', pay_dc:'Authorize Discord first',
+  pay_min:function(v){ return 'Minimum ' + v.x; }, pay_go:function(v){ return 'Pay ' + v.x; }, paying:'Generating QRIS\u2026',
+  ok:'Got it', close:'Close', notice:'Notice', success:'Success',
+  rv_title:'Order summary', rv_sub:function(v){ return v.p + (v.p === 1 ? ' product' : ' products') + ' &middot; ' + v.k + (v.k === 1 ? ' key' : ' keys'); },
+  rv_total:'Total to pay', rv_save:function(v){ return 'You save ' + v.x; },
+  rv_due:function(v){ return v.n + ' minutes to pay, counted from when you press Pay'; }, rv_qris:'Instant QRIS payment (+ automatic unique code)',
+  price_chg:'Price changed', price_chg_b:'Check the total, then press Pay again to confirm.',
+  stock_chg:'Stock changed', stock_chg_b:'Stock has changed.',
+  pay_fail:'Couldn\u2019t create the payment', pay_fail_off:'Can\u2019t connect. Check your connection and try again.', pay_fail_x:'Something went wrong. Please try again.',
+  dc_ok_t:function(v){ return 'Discord authorized: ' + v.name; },
+  dc_ok_need:'The invoice and key file for this order are sent automatically by the bot to your Discord DM once paid.',
+  dc_ok_info:function(v){ return 'All orders will be sent to your Discord DM.'; },
+  dc_saved:'Permission is saved in this browser, so you won\u2019t need to authorize again next time.',
+  dc_switch:'Switch account', dc_revoke:'Revoke access',
+  dc_dm_t:function(v){ return 'The bot can\u2019t DM ' + v.name + ' yet'; }, dc_dm_name:'your Discord account',
+  dc_dm_b:function(v){ return 'Open your Discord privacy settings and turn on <b>Direct messages from server members</b>' + (v.invite ? ', or join our server' : '') + ', then press Send test.'; },
+  dc_test:'Send test', dc_join:'Join server', dc_sending:'Sending\u2026',
+  dc_need_t:function(v){ return 'Orders over ' + v.over + ' keys are delivered via Discord'; },
+  dc_need_b:'The invoice and key file are sent automatically by the bot to your Discord DM. Press <b>Authorize Discord</b> to grant access, once is enough.',
+  dc_perm:function(v){ return 'Permissions requested: view your username' + (v.joins ? ' and join our server so the bot can DM you' : '') + '. We never read your messages.'; },
+  dc_auth:'Authorize Discord',
+  dc_more_t:function(v){ return 'Buying more than ' + v.over + ' keys?'; }, dc_more_b:'Authorize Discord first. Keys are delivered by DM.',
+  dc_rejected:'Discord is still rejecting DMs. Check your privacy settings and try again.', dc_many:'Too many attempts. Please wait a moment.',
+  fl_ok:'Discord authorized. A test DM was sent to your account.',
+  fl_dm:'Discord authorized, but the bot can\u2019t send DMs yet. Follow the steps in the Cart panel, then press Send test.',
+  fl_denied:function(v){ return 'Authorization cancelled. Orders over ' + v.over + ' keys require it.'; },
+  fl_err:function(v){ return 'Discord authorization failed. Please try again.' + (v.why ? ' (code: ' + v.why + ')' : ''); },
+  pend_t:'Order awaiting payment', pend_s:'Time left to pay', pend_go:'Resume', cd_label:'Time left to pay',
+  prod:'Product', qty_s:'Quantity', total_s:'Total', invoice:'Invoice',
+  paid_t:'Payment successful',
+  paid_short:function(v){ return v.d + ' of ' + v.q + ' keys have arrived. The rest will follow automatically once stock is refilled.'; },
+  paid_full:'Payment received. Save your keys now or view them anytime in Invoice.', paid_dc:'The invoice and keys are sent to your Discord DM.',
+  dc_sent:'The invoice and key file have been sent to your <b>Discord DM</b>. Need it again? Type <b>/keys</b> in the bot and enter the invoice number.',
+  dc_pend_short:'The key file will be sent to your Discord DM once all keys are complete.', dc_pend:'Sending the invoice and key file to your Discord DM\u2026',
+  dc_pend_tail:' If it hasn\u2019t arrived, type <b>/keys</b> in the Discord bot and enter the invoice number.',
+  stored:'Orders under 50 keys are stored in this browser. Download .txt, login to /account, copy keys, or open Invoice.',
+  g_dl:'Download .txt', g_acc:'Login /account', g_copy:'Copy keys', g_copied:'Keys copied!',
+  g_copy_fail:'Failed to copy to clipboard.',
+  g_decrypt_err:'Failed to decrypt keys on the server (local encryption secret does not match this order).',
+  g_keys_pending:'Keys are not ready yet. Press Reload to try again.',
+  g_retry:'Reload',
+  dc_unlinked_b:'The Discord account for this order has been unlinked. Connect Discord again to resume payment.',
+  pend_gone:'This order has expired, been cancelled, or is already paid.',
+  view_keys:'Open Invoice',
+  verify_t:'Awaiting QRIS payment',
+  verify_b:'Scan the QR code below with any Indonesian bank or e-wallet app (GoPay, DANA, OVO, ShopeePay, BCA, etc.). This page updates automatically once paid.',
+  qris_title:'Scan QRIS to pay',
+  qris_copy:'Copy amount',
+  qris_copied:'Amount copied!',
+  qris_dl:'Save QR (.png)',
+  qris_check:'Check status',
+  qris_base:'Product subtotal',
+  qris_unique:'Unique code',
+  qris_exact_note:'Exact amount including unique code is locked inside the QR. Please do not edit the amount.',
+  canc_t:'Payment cancelled',
+  canc_b:function(v){ return 'You closed the payment page. Your keys are reserved until ' + v.c + '. Continue paying, or cancel the order to release them sooner.'; },
+  wait_b:function(v){ return 'If you\u2019ve already paid, give it a moment. This page updates automatically. Pay before ' + v.c + '.'; },
+  go_pay:'Continue to pay', cancel:'Cancel order', cancelling:'Cancelling\u2026',
+  exp_t:'Payment time expired', exp_b:'This order has passed its deadline. The reserved keys have been released. If you did pay, contact the admin and include your invoice number.',
+  cx_t:'Order cancelled', cx_b:'The reserved keys have been released. You can place a new order anytime.',
+  fx_t:'Order failed', fx_b:'This order can\u2019t be processed. If you did pay, contact the admin and include your invoice number.',
+  na_t:'Order inactive', na_b:'Order status: ', buy_again:'Buy again',
+  closed_t:'Checkout is closed', load_t:'The page couldn\u2019t load', retry_b:'Please try again in a moment.',
+  nf_t:'Order not found', nf_b:'This link is invalid or the order no longer exists.', conn_b:'Check your connection, then reload this page.',
+  lb_acc:'Account', lb_perm:'Remove', lb_ord:'Orders',
+  rv_ask_t:'Remove Discord access?', rv_ask_b:'This Discord account will be disconnected from this browser. Keys will no longer be sent to this Discord DM, and invoices and order history stay hidden until you re-authorize.', rv_yes:'Yes, remove', rv_no:'Cancel',
+  hist_need:'Authorize Discord or connect Telegram first to see your order history.', hist_load:'Loading history\u2026', hist_err:'Couldn\u2019t load your history. Please try again shortly.',
+  hist_btn:'Order history',
+  hist_title:'Order History',
+  hist_sub:'Recent transactions for this account.',
+  hist_back:'Checkout',
+  hist_detail:'Detail',
+  hist_empty:'No order history found for this Discord account.',
+  st_paid:'Paid', st_pending:'Pending', st_expired:'Cancelled',
+  inv_title:'Invoice Details',
+  inv_paid_at:'Paid at',
+  inv_created_at:'Created at',
+  inv_method:'Payment method',
+  inv_total:'Total paid',
+  bot_title:'Check keys & Discord bot status',
+  bot_sub:'Open the bot profile to use /keys or verify bot status.',
+  bot_cta:'Open Discord Bot',
+  tg_ok_t:function(v){ return 'Telegram linked: ' + v.name; },
+  tg_ok_b:function(v){ return 'Linked to @' + v.bot + (v.id ? ' &middot; athhj ID <b>' + v.id + '</b>' : '') + '. Ready for /order OTP &amp; /keys.'; },
+  tg_t:'Link Telegram (Optional)',
+  tg_b:'Optional: connect Telegram if you want /order & /keys with OTP in Telegram.',
+  tg_auth:'Connect Telegram', tg_open:'Open Telegram', tg_bot:'Open Telegram Bot',
+  tg_pend:function(v){ return 'Press <b>Start</b> in the bot or send: <code>' + v.cmd + '</code>'; },
+  tg_check:'Check status', tg_unlink:'Unlink', tg_sending:'Creating\u2026', tg_fail:'Could not create Telegram link.',
+  tg_rv_t:'Unlink Telegram?', tg_rv_b:'This Telegram account will be disconnected from this browser. /order OTP and /keys are disabled until linked again.',
+  tg_fl_ok:'Telegram linked successfully.',
+  tg_fl_err:function(v){ return 'Telegram link failed. Please try again.' + (v.why ? ' (code: ' + v.why + ')' : ''); },
+  mode_aria:'Payment currency', mode_local:'IDR', mode_ln:'USD (LN)',
+  kick_ln:'Checkout · International (LN)',
+  foot_ln:'International payments use QRIS Cross-Border (Malaysia DuitNow, Singapore NETS/PayNow, Thailand PromptPay, Japan JPQR) and settle automatically in IDR.',
+  rv_qris_ln:function(v){ return 'QRIS Cross-Border (rate ' + v.rate + '/$ + automatic unique code)'; },
+  ln_rate_lbl:'LN Rate',
+  ln_usd_lbl:'USD Equivalent',
+  verify_ln_t:'Awaiting Cross-Border QRIS',
+  verify_ln_b:'Scan the QR code with an international banking/wallet app supporting QRIS Cross-Border (Malaysia DuitNow, Singapore NETS/PayNow, Thailand PromptPay, Japan JPQR) or any Indonesian wallet. Final foreign debit follows your bank rate.',
+  qris_ln_note:'QRIS settles in IDR for instant auto-confirm. Final debit in your local currency follows your issuing bank exchange rate.',
+  grosir_lbl:'Wholesale Pricing', grosir_tag:'Wholesale', grosir_min:function(v){ return 'Min ' + v.n + ' keys'; }
+}};
+function t(k, v){ var s = D[LANG][k]; if(s == null) s = D.id[k]; if(s == null) return k; return typeof s === 'function' ? s(v || {}) : s; }
+function ta(k, v){ return esc(t(k, v)); }   /* aman untuk atribut HTML */
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmtN(n){ return Number(n).toLocaleString('id-ID'); }
+function rp(n){ return 'Rp' + fmtN(n); }
+function clock(ts){ return new Date(ts).toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'id-ID', { hour:'2-digit', minute:'2-digit' }); }
+function fmtCd(ms){ var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s %= 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+
+function applyStatic(){
+  document.documentElement.lang = LANG;
+  document.title = t('title');
+  var bk = document.getElementById('back');
+  bk.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="bt">' + esc(t('back')) + '</span>';
+  bk.setAttribute('aria-label', t('back'));
+  bk.setAttribute('href', '/?akun=invoice');
+  pickEl.setAttribute('aria-label', t('pick'));
+  if(modeSwEl){
+    modeSwEl.setAttribute('aria-label', t('mode_aria'));
+    if(modeLocalBtn) modeLocalBtn.textContent = t('mode_local');
+    if(modeLnBtn) modeLnBtn.textContent = t('mode_ln');
+  }
+}
+applyStatic();
+
+/* font tema (sama dengan website utama) */
+(function(){
+  var F = {korea:'Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700',indonesia:'Young+Serif&family=Plus+Jakarta+Sans:wght@400;500;700',skandinavia:'DM+Sans:wght@400;500;700',prancis:'Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500;700',italia:'DM+Serif+Display&family=Karla:wght@400;500;700',swiss:'Inter:wght@700'};
+  var th = document.documentElement.dataset.theme;
+  if(th && F[th]){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + F[th] + '&display=swap'; document.head.appendChild(l); }
+  var mt = document.querySelector('meta[name="theme-color"]'); if(mt) mt.content = getComputedStyle(document.documentElement).getPropertyValue('--kon').trim() || '#0F1D44';
+})();
+
+/* ---------- penyimpanan: sesi checkout + antrean multi pesanan tertunda ---------- */
+var SS = 'rt_checkout', PEND = 'rt_pending', DCK = 'rt_dc2';
+function sGet(){ try{ var o = JSON.parse(sessionStorage.getItem(SS) || 'null'); if(o && o.cart && typeof o.cart === 'object' && Date.now() - (o.ts || 0) < 6 * 3600 * 1000) return o; }catch(e){} return null; }
+function sSave(){ try{ var au = (autoId && totalQty() === 1 && cartQ[autoId] === 1) ? autoId : ''; if(totalQty()) sessionStorage.setItem(SS, JSON.stringify({ cart:cartQ, active:active, auto:au, ts:Date.now() })); else sessionStorage.removeItem(SS); }catch(e){} }
+function sClear(){ try{ sessionStorage.removeItem(SS); }catch(e){} }
+function pendList(){
+  try{
+    var raw = JSON.parse(localStorage.getItem(PEND) || 'null');
+    var arr = Array.isArray(raw) ? raw : (raw && raw.t ? [raw] : []);
+    var now = Date.now(), seen = {}, out = [];
+    for(var i = 0; i < arr.length; i++){
+      var o = arr[i];
+      if(o && typeof o.t === 'string' && o.exp > now && !seen[o.t]){
+        seen[o.t] = 1;
+        out.push({ t:o.t, exp:Number(o.exp), inv:o.inv || '', dc:!!o.dc });
+      }
+    }
+    return out.slice(0, 10);
+  }catch(e){ return []; }
+}
+function pendSave(arr){
+  try{
+    if(arr && arr.length) localStorage.setItem(PEND, JSON.stringify(arr.slice(0, 10)));
+    else localStorage.removeItem(PEND);
+  }catch(e){}
+}
+function pendAdd(tok, exp, inv, dcBound){
+  if(!tok || !isFinite(exp) || exp <= Date.now()) return;
+  var arr = pendList().filter(function(x){ return x.t !== tok; });
+  arr.unshift({ t:tok, exp:Number(exp), inv:inv || '', dc:!!dcBound });
+  pendSave(arr);
+}
+function pendRemove(tok){
+  if(!tok) return;
+  pendSave(pendList().filter(function(x){ return x.t !== tok; }));
+}
+function pendClear(){ try{ localStorage.removeItem(PEND); }catch(e){} }
+var dcPref = {};
+
+function tokens(){ try{ var a = JSON.parse(localStorage.getItem(LS) || '[]'); return Array.isArray(a) ? a.filter(function(s){ return typeof s === 'string'; }) : []; }catch(e){ return []; } }
+function saveToken(tk){ try{ var a = tokens().filter(function(x){ return x !== tk; }); a.push(tk); localStorage.setItem(LS, JSON.stringify(a.slice(-30))); }catch(e){} }
+function post(path, body){
+  return fetch(path, { method:'POST', credentials:'same-origin', headers: apiHeaders({'Content-Type':'application/json'}), body:JSON.stringify(body) })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { s:r.status, j:j }; }); }, function(){ return { s:0, j:{} }; });
+}
+var ICON = {
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  bad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>'
+};
+ICON.cart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h2l2 10h9l2-7H8"/><circle cx="10" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>';
+ICON.receipt = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>';
+ICON.mushroom = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.8 3 3 7.1 3 11.2c0 1.3.9 2.3 2.2 2.3h13.6c1.3 0 2.2-1 2.2-2.3C21 7.1 17.2 3 12 3zm-3 12.2v3.6c0 1.2 1 2.2 2.2 2.2h1.6c1.2 0 2.2-1 2.2-2.2v-3.6H9z"/></svg>';
+ICON.discord = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.78 1.37 1.23 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>';
+ICON.refresh = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>';
+ICON.dnd = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>';
+ICON.history = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>';
+ICON.openai = '<svg viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(0)" d="M0,-9.2C4.2,-9.2 6.4,-6 4.4,-3L1,2"/><path transform="rotate(60)" d="M0,-9.2C4.2,-9.2 6.4,-6 4.4,-3L1,2"/><path transform="rotate(120)" d="M0,-9.2C4.2,-9.2 6.4,-6 4.4,-3L1,2"/><path transform="rotate(180)" d="M0,-9.2C4.2,-9.2 6.4,-6 4.4,-3L1,2"/><path transform="rotate(240)" d="M0,-9.2C4.2,-9.2 6.4,-6 4.4,-3L1,2"/><path transform="rotate(300)" d="M0,-9.2C4.2,-9.2 6.4,-6 4.4,-3L1,2"/></g></svg>';
+ICON.anthropic = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.3363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg>';
+ICON.dl = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';
+ICON.login = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>';
+ICON.copy = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+ICON.token = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>';
+function show(html, extra){
+  app.classList.add('solo');
+  app.classList.toggle('qris-wide', extra === 'qris-wide');
+  app.classList.toggle('paid-fit', extra === 'paid-fit');
+  card.innerHTML = html;
+}
+function copyText(text){
+  var txt = String(text || '');
+  if(!txt) return Promise.resolve(false);
+  function fb(){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+    ta.remove(); return ok;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(txt).then(function(){ return true; }, function(){ return fb(); });
+  }
+  return Promise.resolve(fb());
+}
+function fail(title, msg, extra){
+  show('<div class="center"><div class="ico bad">' + ICON.bad + '</div><h1>' + esc(title) + '</h1><p class="sub">' + esc(msg) + '</p></div><div class="actions">' + (extra || '') + '<a class="btn" href="/?akun=invoice">' + esc(t('back')) + '</a></div>');
+}
+
+/* ---------- hitung mundur (banner multi-pending + halaman status) ---------- */
+var tickT = 0, cdFetchAt = 0;
+function tickAll(){
+  var els = document.querySelectorAll('[data-cd]'), now = Date.now(), done = false;
+  if(!els.length){ clearInterval(tickT); tickT = 0; return; }
+  for(var i = 0; i < els.length; i++){ var ms = Number(els[i].getAttribute('data-cd')) - now; els[i].textContent = fmtCd(ms); if(ms <= 0) done = true; }
+  if(done){
+    clearInterval(tickT); tickT = 0;
+    renderPend();
+    if(TOKEN && now - cdFetchAt > 4000){ cdFetchAt = now; fetchOrder(false); }
+  }
+}
+function ensureTick(){ if(!tickT && document.querySelector('[data-cd]')) tickT = setInterval(tickAll, 1000); }
+function openPendAuthModal(msg){
+  boxOpen('', '<div class="ico bad">' + ICON.bad + '</div><h1>' + esc(t('notice')) + '</h1><div class="sub">' + esc(msg || t('dc_unlinked_b')) + '</div>'
+    + '<div class="actions" style="margin-top:0"><a class="btn primary block" href="' + dcLink() + '">' + esc(t('dc_auth')) + '</a><button type="button" class="btn block" id="mok">' + esc(t('close')) + '</button></div>');
+}
+function resumePendingOrder(tok, btn){
+  if(!tok) return;
+  if(btn){ btn.disabled = true; }
+  post('/api/shop/order', { t:tok }).then(function(r){
+    if(btn){ btn.disabled = false; }
+    var j = r.j || {};
+    if(r.s === 403){
+      if(j.reason === 'discord_unlinked' || j.reason === 'discord_mismatch' || j.reason === 'discord_dm'){
+        openPendAuthModal(j.message);
+        return;
+      }
+      openModal('bad', t('notice'), esc(j.message || t('dc_unlinked_b')));
+      return;
+    }
+    if(r.s === 404 || (r.s === 200 && j.ok && j.order && (j.order.status === 'expired' || j.order.status === 'cancelled' || j.order.status === 'failed'))){
+      pendRemove(tok);
+      renderPend();
+      openModal('bad', t('notice'), esc((j && j.message) || t('pend_gone')));
+      return;
+    }
+    if(r.s === 200 && j.ok && j.order){
+      TOKEN = tok;
+      CANCELLED = false;
+      renderedPendingInv = '';
+      pollUntil = 0;
+      try{ history.replaceState(null, '', '/bayar' + (PID ? '?p=' + encodeURIComponent(PID) : '')); }catch(e){}
+      renderOrder(j.order);
+      if(j.order.status === 'pending' || j.order.status === 'verifying'){
+        pollUntil = Date.now() + 15 * 60 * 1000;
+        stopPoll();
+        poll = setTimeout(function(){ fetchOrder(false); }, 3000);
+      }
+      return;
+    }
+    openModal('bad', t('load_t'), esc(t('conn_b')));
+  });
+}
+function syncPendingFromServer(){
+  var seen = {}, list = tokens(), pend = pendList();
+  for(var i = 0; i < pend.length; i++) list.push(pend[i].t);
+  var reqToks = list.filter(function(tk){ if(!tk || seen[tk]) return false; seen[tk] = 1; return true; }).slice(-30);
+  if(!reqToks.length) return;
+  post('/api/shop/orders', { tokens:reqToks }).then(function(r){
+    if(!(r.s === 200 && r.j && r.j.ok && Array.isArray(r.j.orders))) return;
+    var activePend = [];
+    for(var i = 0; i < r.j.orders.length; i++){
+      var o = r.j.orders[i];
+      if(!o || !o.token) continue;
+      var expMs = o.expires_at ? new Date(o.expires_at).getTime() : NaN;
+      if((o.status === 'pending' || o.status === 'verifying') && isFinite(expMs) && expMs > Date.now()){
+        activePend.push({ t:o.token, exp:expMs, inv:o.invoice || '', dc:!!o.discord_bound });
+      }
+    }
+    pendSave(activePend);
+    renderPend();
+  });
+}
+function renderPend(){
+  var el = document.getElementById('pend'); if(!el) return;
+  var arr = (TOKEN || CANCELLED) ? [] : pendList();
+  if(!arr.length){ el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = arr.map(function(o){
+    var title = o.inv ? (esc(t('pend_t')) + ' &middot; <code>' + esc(o.inv) + '</code>') : esc(t('pend_t'));
+    return '<div class="pend-row"><span class="pic">' + ICON.clock + '</span><span class="pt"><b>' + title + '</b><small>' + esc(t('pend_s')) + ' <span class="cdv" data-cd="' + o.exp + '">' + fmtCd(o.exp - Date.now()) + '</span></small></span>'
+      + '<button type="button" class="btn primary" data-pend-t="' + esc(o.t) + '">' + esc(t('pend_go')) + '</button></div>';
+  }).join('');
+  var btns = el.querySelectorAll('[data-pend-t]');
+  for(var i = 0; i < btns.length; i++){
+    btns[i].onclick = function(){ resumePendingOrder(this.getAttribute('data-pend-t'), this); };
+  }
+  ensureTick();
+}
+
+/* ---------- keranjang + popup ---------- */
+function isLn(){ return payMode === 'ln' && !!(st.quote && st.quote.ln && st.quote.ln.enabled); }
+function lnRate(){ return (st.quote && st.quote.ln && Number(st.quote.ln.rate)) || 17000; }
+function usdFmt(n){
+  var num = Number(n) || 0;
+  if(num > 0 && num < 0.01) return '$' + num.toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+  var isInt = Math.abs(num - Math.round(num)) < 1e-9;
+  return '$' + num.toLocaleString('en-US', { minimumFractionDigits: isInt ? 0 : 2, maximumFractionDigits: 2 });
+}
+/* Stok memakai data asli dari /api/shop/quote. Token ST dibuat otomatis saat bayar (tanpa stok fisik): kalau server tidak
+   memberi stok positif, tersedia-tidaknya mengikuti status buka/tutup produk dan batas per pesanan dari server. */
+function toInt(v){ var n = Math.floor(Number(v)); return isFinite(n) && n > 0 ? n : 0; }
+function normStock(quote){
+  if(!quote || !Array.isArray(quote.products)) return;
+  var cap = toInt(quote.max_total);
+  quote.products.forEach(function(p){
+    p.stock = toInt(p.stock);
+    p.max_qty = p.max_qty == null ? p.stock : toInt(p.max_qty);
+    if(p.ln_max_qty != null) p.ln_max_qty = toInt(p.ln_max_qty);
+    p.stock_auto = false;
+    if(p.is_st_token && p.stock < 1){
+      p.stock_auto = true;
+      p.stock = Math.max(toInt(p.max_qty), cap);
+      if(p.max_qty < 1) p.max_qty = p.stock;
+      if(p.ln_max_qty != null && p.ln_max_qty < 1) p.ln_max_qty = p.stock;
+    }
+    if(Number(p.srv_cap) >= 0 && p.srv_cap != null){ p.max_qty = Math.min(p.max_qty, p.srv_cap); if(p.ln_max_qty != null) p.ln_max_qty = Math.min(p.ln_max_qty, p.srv_cap); }
+  });
+}
+function isOpenOf(p){ return !!p && (isLn() ? (p.ln_open !== false) : !!p.open); }
+function maxQtyOf(p){ return !p ? 0 : (isLn() ? Number(p.ln_max_qty != null ? p.ln_max_qty : p.stock) : Number(p.max_qty || 0)); }
+function grosirMatch(p, qty){
+  if(!p || isLn() || !Array.isArray(p.grosir) || !p.grosir.length) return null;
+  var qn = Number(qty) || 0, best = null;
+  for(var i = 0; i < p.grosir.length; i++){
+    var tr = p.grosir[i];
+    if(tr && qn >= Number(tr.min_qty) && (!best || Number(tr.min_qty) > Number(best.min_qty))) best = tr;
+  }
+  return best;
+}
+function unitPriceOf(p, qty){
+  if(!p) return 0;
+  if(isLn()) return Number(p.ln_unit_price || 0);
+  if(qty != null){
+    var g = grosirMatch(p, qty);
+    if(g) return Number(g.price || p.unit_price || 0);
+  }
+  return Number(p.unit_price || 0);
+}
+function usdPriceOf(p){ return !p ? 0 : Number(p.usd_price || 0); }
+function renderModeSwitch(){
+  if(!modeSwEl) return;
+  var enabled = !!(st.quote && st.quote.ln && st.quote.ln.enabled);
+  modeSwEl.hidden = !enabled;
+  if(!enabled) return;
+  if(modeLocalBtn){ modeLocalBtn.classList.toggle('on', !isLn()); modeLocalBtn.setAttribute('aria-pressed', !isLn() ? 'true' : 'false'); }
+  if(modeLnBtn){ modeLnBtn.classList.toggle('on', isLn()); modeLnBtn.setAttribute('aria-pressed', isLn() ? 'true' : 'false'); }
+}
+function setPayMode(m){
+  var next = (m === 'ln') ? 'ln' : 'local';
+  if(next === payMode) return;
+  payMode = next;
+  try{ sessionStorage.setItem(PM_KEY, payMode); }catch(e){}
+  if(st.quote){
+    for(var k in cartQ) setQty(k, cartQ[k]);
+    var curP = P(active);
+    if(!curP || !isOpenOf(curP)){
+      var fb = st.quote.products.filter(function(p){ return isOpenOf(p) && p.stock > 0; })[0] || st.quote.products.filter(isOpenOf)[0];
+      if(fb) active = fb.id;
+    }
+    lastAmt = totalIdrAmt();
+    renderForm(true);
+  }
+}
+if(modeLocalBtn) modeLocalBtn.onclick = function(){ setPayMode('local'); };
+if(modeLnBtn) modeLnBtn.onclick = function(){ setPayMode('ln'); };
+
+function loadQuote(){
+  return fetch('/api/shop/quote', { cache:'no-store', credentials:'same-origin', headers: apiHeaders() })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { s:r.status, j:j }; }); }, function(){ return { s:0, j:{} }; });
+}
+function P(id){ var a = st.quote.products; for(var i = 0; i < a.length; i++) if(a[i].id === id) return a[i]; return null; }
+function qtyOf(id){ return cartQ[id] || 0; }
+function totalQty(){ var n = 0; for(var k in cartQ) n += cartQ[k]; return n; }
+function totalIdrAmt(){ var n = 0; for(var k in cartQ){ var p = P(k); if(p) n += unitPriceOf(p, cartQ[k]) * cartQ[k]; } return n; }
+function totalUsdAmt(){
+  var idr = totalIdrAmt(), rate = lnRate();
+  if(!idr || !rate) return 0;
+  var v = idr / rate;
+  return v < 0.01 ? Number(v.toFixed(4)) : Number(v.toFixed(2));
+}
+function totalAmt(){ return totalIdrAmt(); }
+function setQty(id, v){
+  var p = P(id), others = totalQty() - qtyOf(id);
+  v = Math.max(0, Math.min(p && isOpenOf(p) ? maxQtyOf(p) : 0, st.quote.max_total - others, Math.round(Number(v) || 0)));
+  if(v) cartQ[id] = v; else delete cartQ[id];
+}
+function tween(el, to){
+  var from = lastAmt, t0 = performance.now(); lastAmt = to;
+  if(!el || from === to || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)){ if(el) el.textContent = rp(to); return; }
+  (function f(tm){ var k = Math.min(1, (tm - t0) / 350); el.textContent = rp(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if(k < 1) requestAnimationFrame(f); })(t0);
+}
+function syncTgBack(){
+  if(!isTgApp || !tgWa.BackButton) return;
+  try{
+    if(modal.classList.contains('open') || viewMode === 'history' || !!TOKEN) tgWa.BackButton.show();
+    else tgWa.BackButton.hide();
+  }catch(e){}
+}
+function boxOpen(cls, html){
+  var mb = document.getElementById('mbox'); mb.className = 'mbox' + (cls ? ' ' + cls : ''); mb.innerHTML = html;
+  modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+  syncTgBack();
+  var b = document.getElementById('mok'); if(b){ b.onclick = closeModal; b.focus(); }
+}
+function openModal(kind, title, html, btn){
+  var ic = kind === 'ok' ? ['ok', ICON.ok] : kind === 'info' ? ['', ICON.cart] : ['bad', ICON.bad];
+  boxOpen('', '<div class="ico ' + ic[0] + '">' + ic[1] + '</div><h1>' + esc(title) + '</h1><div class="sub">' + html + '</div><button type="button" class="btn primary block" id="mok">' + esc(btn || t('ok')) + '</button>');
+}
+/* rincian pesanan: gaya struk */
+function showReview(){
+  var ids = Object.keys(cartQ); if(!ids.length) return;
+  var save = 0, ttl = (st.quote && st.quote.ttl_min) || 30, ln = isLn();
+  var rows = ids.map(function(id, i){
+    var p = P(id), n = cartQ[id], c = /^anthropic/.test(id) ? '--kaki' : '--wakatake', was = '';
+    if(ln){
+      var up = usdPriceOf(p), idrSub = unitPriceOf(p, n) * n;
+      return '<div class="rvi" style="--c:var(' + c + ');animation-delay:' + (i * 70) + 'ms"><span class="rvq">' + t('keys', { n:n }) + '</span>'
+        + '<span class="rvn"><b>' + esc(p.title) + '</b><small>' + usdFmt(up) + ' ' + t('per') + ' &middot; ' + rp(idrSub) + '</small></span><b class="rva">' + usdFmt(up * n) + '</b></div>';
+    }
+    var g = grosirMatch(p, n), uPrice = unitPriceOf(p, n), baseRef = g ? p.unit_price : p.mt_price;
+    if(baseRef > uPrice){ save += (p.mt_price - uPrice) * n; was = '<s>' + rp(baseRef) + '</s>'; }
+    return '<div class="rvi" style="--c:var(' + c + ');animation-delay:' + (i * 70) + 'ms"><span class="rvq">' + t('keys', { n:n }) + '</span>'
+      + '<span class="rvn"><b>' + esc(p.title) + (g ? '<span class="gr-tag">' + esc(t('grosir_tag')) + '</span>' : '') + '</b><small>' + rp(uPrice) + ' ' + t('per') + ' ' + was + '</small></span><b class="rva">' + rp(n * uPrice) + '</b></div>';
+  }).join('');
+  var totHtml = ln
+    ? '<b class="rvt2">' + usdFmt(totalUsdAmt()) + '</b><span class="rvsv">' + rp(totalIdrAmt()) + ' &middot; ' + rp(lnRate()) + '/$</span>'
+    : '<b class="rvt2">' + rp(totalAmt()) + '</b>' + (save > 0 ? '<span class="rvsv">' + esc(t('rv_save', { x:rp(save) })) + '</span>' : '');
+  var qrisLine = ln ? t('rv_qris_ln', { rate:rp(lnRate()) }) : t('rv_qris');
+  boxOpen('rvbox',
+    '<div class="rvhead"><div class="ico">' + ICON.cart + '</div><h1>' + esc(t('rv_title')) + '</h1><p>' + t('rv_sub', { p:ids.length, k:totalQty() }) + '</p></div>'
+    + '<div class="tk"><div class="tk-i">' + rows + '</div>'
+    + '<div class="tk-s"><span class="rvl">' + esc(t('rv_total')) + '</span>' + totHtml
+    + '<ul class="rvm"><li>' + ICON.clock + '<span>' + esc(t('rv_due', { n:ttl })) + '</span></li><li>' + ICON.shield + '<span>' + esc(qrisLine) + '</span></li></ul></div></div>'
+    + '<button type="button" class="btn primary block" id="mok">' + esc(t('close')) + '</button>');
+}
+/* ---------- RIWAYAT ORDER (data asli dari POST /api/shop/history) ---------- */
+function fmtWib(ts){
+  if(!ts) return '';
+  try{
+    return new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'id-ID', { timeZone:'Asia/Jakarta', day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23' })
+      .format(new Date(ts)).replace(/\./g, ':') + ' WIB';
+  }catch(e){ return new Date(ts).toISOString(); }
+}
+function stLabel(s){ return s === 'paid' ? t('st_paid') : s === 'pending' ? t('st_pending') : t('st_expired'); }
+function stClass(s){ return s === 'paid' ? 'paid' : s === 'pending' ? 'pending' : 'expired'; }
+
+function stopWibClock(){ if(wibTimer){ clearInterval(wibTimer); wibTimer = 0; } }
+
+/* Jam WIB berjalan digambar di <canvas> (bukan teks DOM), jadi tidak bisa diubah lewat Inspect Element */
+function startWibCanvas(canvasId, orderId){
+  stopWibClock();
+  var cv = document.getElementById(canvasId);
+  if(!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 340, H = 28;
+  cv.width = W * dpr; cv.height = H * dpr;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  ctx.scale(dpr, dpr);
+  var cs = getComputedStyle(document.documentElement);
+  var kinColor = cs.getPropertyValue('--kin').trim() || '#C9A24A';
+  var subColor = cs.getPropertyValue('--nezumi').trim() || '#9AA3B2';
+  var fmt = new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' });
+  function draw(){
+    var now = new Date();
+    var wibStr = fmt.format(now).replace(/\./g, ':');
+    var ms = String(Math.floor(now.getMilliseconds() / 100));
+    var pulse = 0.45 + 0.55 * Math.abs(Math.sin(now.getTime() / 400));
+    ctx.clearRect(0, 0, W, H);
+    ctx.beginPath(); ctx.arc(14, H / 2, 4, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(93, 172, 129, ' + pulse.toFixed(2) + ')'; ctx.fill();
+    ctx.font = '600 12px "M PLUS 1 Code", ui-monospace, monospace';
+    ctx.fillStyle = kinColor; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.fillText('LIVE WIB  ' + wibStr + '.' + ms, 26, H / 2);
+    ctx.font = '500 10.5px "M PLUS 1 Code", ui-monospace, monospace';
+    ctx.fillStyle = subColor; ctx.textAlign = 'right';
+    ctx.fillText('#' + String(orderId).slice(-4), W - 8, H / 2);
+  }
+  draw();
+  wibTimer = setInterval(draw, 100);
+}
+
+/* Popup Detail Invoice: hanya terbuka saat tombol Detail diklik */
+function showInvoiceModal(order){
+  var rows = order.items.map(function(it, i){
+    var c = /^anthropic/.test(it.id) ? '--kaki' : '--wakatake';
+    var was = it.mt_price > it.unit_price ? '<s>' + rp(it.mt_price) + '</s>' : '';
+    return '<div class="rvi" style="--c:var(' + c + ');animation-delay:' + (i * 55) + 'ms"><span class="rvq">' + t('keys', { n:it.qty }) + '</span>'
+      + '<span class="rvn"><b>' + esc(it.title) + '</b><small>' + rp(it.unit_price) + ' ' + t('per') + ' ' + was + '</small></span><b class="rva">' + rp(it.subtotal) + '</b></div>';
+  }).join('');
+  var sc = stClass(order.status);
+  var meta = '<li><span class="k">' + ICON.clock + '<span>' + esc(t('inv_created_at')) + '</span></span><b>' + esc(fmtWib(order.created_at)) + '</b></li>'
+    + (order.paid_at ? '<li><span class="k">' + ICON.ok + '<span>' + esc(t('inv_paid_at')) + '</span></span><b>' + esc(fmtWib(order.paid_at)) + '</b></li>' : '')
+    + (order.usd_amount ? '<li><span class="k">' + ICON.shield + '<span>' + esc(t('ln_usd_lbl')) + '</span></span><b>' + esc(usdFmt(order.usd_amount)) + (order.usd_rate ? ' (@ ' + esc(rp(order.usd_rate)) + '/$)' : '') + '</b></li>' : '')
+    + (order.payment_method ? '<li><span class="k">' + ICON.shield + '<span>' + esc(t('inv_method')) + '</span></span><b>' + esc(order.payment_method) + '</b></li>' : '');
+  boxOpen('rvbox anti-sel',
+    '<div class="rvhead"><div class="ico ' + (sc === 'paid' ? 'ok' : sc === 'expired' ? 'bad' : '') + '">' + ICON.receipt + '</div><h1>' + esc(t('inv_title')) + '</h1>'
+    + '<p style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center"><span class="inv-mush ' + sc + '">' + ICON.mushroom + '</span><span class="inv-title ' + sc + '" style="font-size:13.5px">' + esc(order.order_id) + '</span> &middot; <span class="inv-st ' + sc + '">' + esc(stLabel(order.status)) + '</span></p></div>'
+    + '<div class="tk"><div class="tk-i">' + rows + '</div><div class="tk-s"><span class="rvl">' + esc(t('inv_total')) + '</span><b class="rvt2">' + rp(order.total_amount) + '</b>'
+    + (order.saved_amount > 0 ? '<span class="rvsv">' + esc(t('rv_save', { x:rp(order.saved_amount) })) + '</span>' : '')
+    + '<ul class="rvm sp">' + meta + '</ul>'
+    + '<div class="wib-bar" oncontextmenu="return false"><canvas id="wibClock" aria-label="Live WIB"></canvas></div></div></div>'
+    + '<button type="button" class="btn primary block" id="mok">' + esc(t('close')) + '</button>');
+  startWibCanvas('wibClock', order.order_id);
+}
+
+function renderHistoryView(){
+  var d = (st.quote && st.quote.discord) || {};
+  var list;
+  if(histState === 'load') list = '<p class="hist-msg">' + esc(t('hist_load')) + '</p>';
+  else if(histState === 'err') list = '<p class="hist-msg">' + esc(t('hist_err')) + '</p>';
+  else if(histState === 'need') list = '<p class="hist-msg">' + esc(t('hist_need')) + '</p>';
+  else if(!histData.length) list = '<p class="hist-msg">' + esc(t('hist_empty')) + '</p>';
+  else list = '<div class="inv-list">' + histData.map(function(o, idx){
+    var sc = stClass(o.status);
+    return '<div class="inv-row" style="animation-delay:' + (Math.min(idx, 12) * 60) + 'ms"><div class="inv-main"><div class="inv-meta"><span class="inv-mush ' + sc + '">' + ICON.mushroom + '</span><span class="inv-st ' + sc + '">' + esc(stLabel(o.status)) + '</span></div>'
+      + '<div class="inv-title ' + sc + '">' + esc(o.order_id) + '</div><div class="inv-sub">' + esc(fmtWib(o.created_at)) + ' &middot; ' + t('keys', { n:o.total_keys }) + (o.usd_amount ? ' &middot; ' + esc(usdFmt(o.usd_amount)) : '') + '</div></div>'
+      + '<div class="inv-act"><b class="inv-amt">' + rp(o.total_amount) + '</b><button type="button" class="btn-det" data-inv-idx="' + idx + '">' + esc(t('hist_detail')) + '</button></div></div>';
+  }).join('') + '</div>';
+  var bot = d.app_id ? '<a class="btn-bot" href="https://discord.com/users/' + encodeURIComponent(d.app_id) + '" target="_blank" rel="noopener" aria-label="' + esc(t('bot_cta')) + '" title="' + esc(t('bot_cta')) + '">' + ICON.discord + '<span class="lbl">' + esc(t('bot_cta')) + '</span></a>' : '';
+  var tgBot = (d.telegram && d.telegram.enabled) ? '<a class="btn-bot" href="https://t.me/' + encodeURIComponent(d.telegram.bot_username || 'athhjRouter_Bot') + '" target="_blank" rel="noopener" aria-label="' + esc(t('tg_bot')) + '" title="' + esc(t('tg_bot')) + '"><span class="lbl">' + esc(t('tg_bot')) + '</span></a>' : '';
+  histEl.innerHTML = '<div class="hist-card"><div class="hist-head"><div><h1>' + esc(t('hist_title')) + '</h1><p class="sub">' + esc(t('hist_sub')) + '</p></div>'
+    + '<button type="button" class="btn-back-co" id="backToCheckout" aria-label="' + esc(t('hist_back')) + '" title="' + esc(t('hist_back')) + '"><span aria-hidden="true">&larr;</span><span class="lbl">' + esc(t('hist_back')) + '</span></button></div>'
+    + list
+    + '<footer class="hist-foot"><div class="hist-foot-txt"><b>' + esc(t('bot_title')) + '</b><br>' + esc(t('bot_sub')) + '</div><div style="display:flex;gap:8px;flex-wrap:wrap">' + bot + tgBot + '</div></footer></div>';
+  document.getElementById('backToCheckout').onclick = function(){ setViewMode('checkout'); };
+  var btns = histEl.querySelectorAll('.btn-det');
+  for(var i = 0; i < btns.length; i++) btns[i].onclick = function(){
+    var o = histData[parseInt(this.getAttribute('data-inv-idx'), 10)];
+    if(o) showInvoiceModal(o);
+  };
+}
+function loadHistory(){
+  histState = 'load'; histData = []; renderHistoryView();
+  var d = st.quote && st.quote.discord;
+  if(!(d && (d.linked || (d.telegram && d.telegram.linked)))){ histState = 'need'; renderHistoryView(); return; }
+  post('/api/shop/history', { tokens: tokens() }).then(function(r){
+    if(viewMode !== 'history') return;
+    if(r.s === 200 && r.j && r.j.ok){ histData = Array.isArray(r.j.orders) ? r.j.orders : []; histState = r.j.linked ? 'ok' : 'need'; }
+    else histState = 'err';
+    renderHistoryView();
+  });
+}
+function setViewMode(mode){
+  viewMode = mode;
+  if(mode === 'history'){
+    loadHistory();
+    app.classList.add('hist-mode');
+    window.scrollTo({ top:0, behavior:'smooth' });
+  } else {
+    app.classList.remove('hist-mode');
+    stopWibClock();
+  }
+  syncTgBack();
+}
+function closeModal(){ stopWibClock(); modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); syncTgBack(); }
+modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Escape') return;
+  if(modal.classList.contains('open')) closeModal();
+  else if(viewMode === 'history') setViewMode('checkout');
+});
+pickEl.addEventListener('click', function(e){
+  var h = e.target.closest('.pgrp-h');
+  if(h){
+    var grp = h.parentNode, fid = h.getAttribute('data-fam'), open = !grp.classList.contains('open');
+    grp.classList.toggle('open', open);
+    h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(fid) pgrpPref[fid] = open;
+    return;
+  }
+  var b = e.target.closest('.pi');
+  if(b && b.dataset.id !== active){ active = b.dataset.id; renderForm(true); }
+});
+cartEl.addEventListener('click', function(e){
+  var x = e.target.closest('[data-rm]');
+  if(x){ e.stopPropagation(); setQty(x.dataset.rm, 0); renderForm(); return; }
+  var r = e.target.closest('.ci');
+  if(r && r.dataset.id !== active){
+    var pr = P(r.dataset.id); if(pr) pgrpPref[prodMeta(pr).fam] = true;
+    active = r.dataset.id; renderForm(true);
+  }
+});
+
+/* ---------- Authorize Discord & Tautan Telegram ---------- */
+var tgPend = null, tgPollT = 0, tgPollEnd = 0;
+function stopTgPoll(){ if(tgPollT){ clearTimeout(tgPollT); tgPollT = 0; } }
+function startTgPoll(){
+  stopTgPoll();
+  tgPollEnd = Date.now() + 3 * 60 * 1000;
+  function step(){
+    if(!tgPend || Date.now() >= tgPollEnd){ stopTgPoll(); return; }
+    post('/api/discord/status', {}).then(function(r){
+      if(r.s === 200 && r.j && r.j.discord && r.j.discord.telegram && r.j.discord.telegram.linked){
+        tgPend = null; stopTgPoll(); dcRefresh(r.j); return;
+      }
+      if(tgPend && Date.now() < tgPollEnd) tgPollT = setTimeout(step, 2500);
+    });
+  }
+  tgPollT = setTimeout(step, 2500);
+}
+function dcLink(){ var c = []; for(var k in cartQ) c.push(k + ':' + cartQ[k]); return '/api/discord/link?return=' + encodeURIComponent('/bayar?p=' + active + '&cart=' + c.join(',') + (isLn() ? '&mode=ln' : '')); }
+function dcNeeded(){ var Q = st.quote; return !!(Q && Q.discord && st.qty > Q.discord.over); }
+function dcReady(){ var d = st.quote && st.quote.discord; return !!(d && d.enabled && d.linked && d.dm_ok); }
+/* kotak Discord/Telegram yang bisa dilipat: ">" di depan judul, tombol +/- di kanan. */
+function dcWrap(kind, title, inner, def, alert, ns){
+  var p = ns || 'dc', k = p + ':' + kind, open = !!dcPref[k];
+  return '<div class="dc ' + kind + (open ? ' open' : '') + '" data-k="' + k + '"' + (alert ? ' role="alert"' : '') + '>'
+    + '<button type="button" class="dh" id="' + p + 'Head" aria-expanded="' + open + '" aria-controls="' + p + 'Body"><span class="gt" aria-hidden="true">' + ICON.chev + '</span><span class="tt">' + title + '</span><span class="pm" aria-hidden="true"></span></button>'
+    + '<div class="db" id="' + p + 'Body"><div class="di"><div class="dx">' + inner + '</div></div></div></div>';
+}
+function dcBox(){
+  var d = st.quote.discord; if(!d || !d.enabled) return '';
+  var over = d.over, need = st.qty > over;
+  var idTag = d.athhj_id ? ' (' + d.athhj_id + ')' : '';
+  var histBtn = '<button type="button" class="btn-hist" id="openHistory" title="' + esc(t('hist_btn')) + '" aria-label="' + esc(t('hist_btn')) + '">' + ICON.history + '<span>' + esc(t('lb_ord')) + '</span></button>';
+  if(d.linked && d.dm_ok){
+    return dcWrap('ok', esc(t('dc_ok_t', { name:(d.name || '') + idTag })),
+      (need ? t('dc_ok_need') : t('dc_ok_info', { over:over }))
+      + '<p>' + t('dc_saved') + '</p>'
+      + '<div class="row"><div class="row-l"><a class="link" href="' + dcLink() + '" title="' + esc(t('dc_switch')) + '" aria-label="' + esc(t('dc_switch')) + '">' + ICON.refresh + '<span>' + esc(t('lb_acc')) + '</span></a><button type="button" class="link" id="dcOff" title="' + esc(t('dc_revoke')) + '" aria-label="' + esc(t('dc_revoke')) + '">' + ICON.dnd + '<span>' + esc(t('lb_perm')) + '</span></button></div>' + histBtn + '</div>', false);
+  }
+  if(d.linked){
+    var inv = safeHttps(d.invite);
+    return dcWrap('warn', esc(t('dc_dm_t', { name:(d.name || t('dc_dm_name')) + idTag })),
+      t('dc_dm_b', { invite:inv })
+      + '<div class="row"><div class="row-l"><button type="button" class="btn" id="dcTest">' + t('dc_test') + '</button>' + (inv ? '<a class="btn" href="' + esc(inv) + '" target="_blank" rel="noopener">' + t('dc_join') + '</a>' : '') + '<button type="button" class="link" id="dcOff" title="' + esc(t('dc_revoke')) + '" aria-label="' + esc(t('dc_revoke')) + '">' + ICON.dnd + '<span>' + esc(t('lb_perm')) + '</span></button></div>' + histBtn + '</div>', false, true);
+  }
+  if(need){
+    return dcWrap('warn', esc(t('dc_need_t', { over:over })),
+      t('dc_need_b') + '<p>' + t('dc_perm', { joins:d.joins }) + '</p>'
+      + '<div class="row"><div class="row-l"><a class="btn primary" href="' + dcLink() + '">' + t('dc_auth') + '</a></div>' + histBtn + '</div>', false);
+  }
+  return dcWrap('info', esc(t('dc_more_t', { over:over })), t('dc_more_b') + '<div class="row"><div class="row-l"><a class="btn" href="' + dcLink() + '">' + t('dc_auth') + '</a></div>' + histBtn + '</div>', false);
+}
+function tgBox(){
+  var d = st.quote.discord, tg = d && d.telegram;
+  if(!d || !d.enabled || !d.linked || !tg || !tg.enabled) return '';
+  if(tg.linked){
+    var idVal = d.athhj_id || '-';
+    return dcWrap('ok', 'Telegram &middot; ' + esc(idVal),
+      '<p>athhj ID: <b>' + esc(idVal) + '</b></p>', false, false, 'tg');
+  }
+  var pend = tgPend ? '<p>' + t('tg_pend', { cmd:esc(tgPend.command) }) + ' <a href="' + esc(tgPend.deep_link) + '" target="_blank" rel="noopener">' + esc(t('tg_open')) + '</a></p>' : '';
+  return dcWrap('info', 'Telegram',
+    '<p>' + esc(t('tg_b')) + '</p>' + pend
+    + '<div class="row"><div class="row-l"><button type="button" class="btn" id="tgLink">' + esc(t('tg_auth')) + '</button>'
+    + (tgPend ? '<button type="button" class="link" id="tgCheck">' + ICON.refresh + '<span>' + esc(t('tg_check')) + '</span></button>' : '')
+    + '</div></div>', false, false, 'tg');
+}
+function dcRefresh(j){
+  if(j && j.discord && st.quote){
+    var oldD = st.quote.discord || {};
+    var oldTg = oldD.telegram || {};
+    var newD = j.discord;
+    var newTg = newD.telegram || {};
+    if(Boolean(oldD.linked) !== Boolean(newD.linked) || Boolean(oldD.dm_ok) !== Boolean(newD.dm_ok) || Boolean(oldTg.linked) !== Boolean(newTg.linked)){
+      dcPref = {};
+    }
+    st.quote.discord = Object.assign({ over: oldD.over }, newD);
+    if(newTg.linked){ tgPend = null; stopTgPoll(); }
+  }
+  renderForm();
+}
+function bindToggle(h){
+  if(!h) return;
+  h.onclick = function(){
+    var box = h.parentNode, open = !box.classList.contains('open');
+    box.classList.toggle('open', open); h.setAttribute('aria-expanded', open ? 'true' : 'false');
+    dcPref[box.getAttribute('data-k')] = open;
+  };
+}
+function bindDc(){
+  var t0 = document.getElementById('dcTest'), o = document.getElementById('dcOff'), h = document.getElementById('dcHead'), oh = document.getElementById('openHistory');
+  var th = document.getElementById('tgHead'), tl = document.getElementById('tgLink'), tc = document.getElementById('tgCheck'), to = document.getElementById('tgOff');
+  if(oh) oh.onclick = function(){ setViewMode('history'); };
+  bindToggle(h); bindToggle(th);
+  if(t0) t0.onclick = function(){ t0.disabled = true; t0.textContent = t('dc_sending'); post('/api/discord/test', {}).then(function(r){
+    var j = r.j || {};
+    st.notice = j.ok && !j.sent ? t('dc_rejected') : (r.s === 429 ? t('dc_many') : '');
+    dcRefresh(j);
+  }); };
+  if(o) o.onclick = function(){
+    boxOpen('', '<div class="ico bad">' + ICON.bad + '</div><h1>' + esc(t('rv_ask_t')) + '</h1><div class="sub">' + esc(t('rv_ask_b')) + '</div>'
+      + '<div class="actions" style="margin-top:0"><button type="button" class="btn primary block" id="rvYes">' + esc(t('rv_yes')) + '</button><button type="button" class="btn block" id="mok">' + esc(t('rv_no')) + '</button></div>');
+    document.getElementById('rvYes').onclick = function(){
+      this.disabled = true; closeModal();
+      post('/api/discord/unlink', {}).then(function(r){ st.notice = ''; dcRefresh(r.j); });
+    };
+  };
+  if(tl) tl.onclick = function(){
+    tl.disabled = true; tl.textContent = t('tg_sending');
+    post('/api/telegram/link', {}).then(function(r){
+      if(r.s === 200 && r.j && r.j.ok){
+        tgPend = r.j;
+        dcPref['tg:info'] = true;
+        startTgPoll();
+        renderForm();
+        try{ window.open(r.j.deep_link, '_blank', 'noopener'); }catch(e){}
+      } else {
+        tl.disabled = false; tl.textContent = t('tg_auth');
+        openModal('bad', t('notice'), esc((r.j && r.j.message) || t('tg_fail')));
+      }
+    });
+  };
+  if(tc) tc.onclick = function(){
+    tc.disabled = true;
+    post('/api/discord/status', {}).then(function(r){ dcRefresh(r.j); });
+  };
+  if(to) to.onclick = function(){
+    boxOpen('', '<div class="ico bad">' + ICON.bad + '</div><h1>' + esc(t('tg_rv_t')) + '</h1><div class="sub">' + esc(t('tg_rv_b')) + '</div>'
+      + '<div class="actions" style="margin-top:0"><button type="button" class="btn primary block" id="tgRvYes">' + esc(t('rv_yes')) + '</button><button type="button" class="btn block" id="mok">' + esc(t('rv_no')) + '</button></div>');
+    document.getElementById('tgRvYes').onclick = function(){
+      this.disabled = true; closeModal();
+      post('/api/telegram/unlink', {}).then(function(r){ tgPend = null; stopTgPoll(); dcRefresh(r.j); });
+    };
+  };
+}
+
+var FAMILIES = [
+  { id:'openai',    name:'OpenAI Family',    acc:'--wakatake', icon:'openai' },
+  { id:'anthropic', name:'Anthropic Family', acc:'--kaki',     icon:'anthropic' },
+  { id:'st',        name:'ST Token API',     acc:'--kin',      icon:'token' }
+];
+var PROD_META = {
+  'chatgpt-01':    { fam:'openai',    tier:'$0.2', order:1 },
+  'chatgpt':       { fam:'openai',    tier:'$2',   order:2 },
+  'chatgpt-200':   { fam:'openai',    tier:'$200', order:3 },
+  'anthropic-01':  { fam:'anthropic', tier:'$0.1', order:1 },
+  'anthropic':     { fam:'anthropic', tier:'$2',   order:2 },
+  'anthropic-100': { fam:'anthropic', tier:'$100', order:3 },
+  'st-3m':         { fam:'st',        tier:'3M',   order:1 },
+  'st-10m':        { fam:'st',        tier:'10M',  order:2 },
+  'st-20m':        { fam:'st',        tier:'20M',  order:3 },
+  'st-40m':        { fam:'st',        tier:'40M',  order:4 },
+  'st-100m':       { fam:'st',        tier:'100M', order:5 },
+  'st-200m':       { fam:'st',        tier:'200M', order:6 },
+  'st-400m':       { fam:'st',        tier:'400M', order:7 },
+  'st-1b':         { fam:'st',        tier:'1B',   order:8 }
+};
+function prodMeta(p){
+  if(PROD_META[p.id]) return PROD_META[p.id];
+  var isAnth = /^anthropic|claude/i.test(p.id + ' ' + p.title);
+  var m = String(p.title || '').match(/\$?\s*(\d+(?:[.,]\d+)?)\s*\$?/);
+  return { fam:isAnth ? 'anthropic' : 'openai', tier:m ? ('$' + m[1]) : p.title, order:99 };
+}
+function renderPick(){
+  var nq = {}, intro = !pickAnimated;
+  pickAnimated = true;
+  var groups = FAMILIES.map(function(f){
+    var items = st.quote.products
+      .filter(function(p){ return prodMeta(p).fam === f.id; })
+      .sort(function(a, b){ return prodMeta(a).order - prodMeta(b).order; });
+    return { fam:f, items:items };
+  }).filter(function(g){ return g.items.length > 0; });
+  var total = groups.reduce(function(s, g){ return s + g.items.length; }, 0);
+  var gMid = (groups.length - 1) / 2, iMid = (total - 1) / 2, flatIdx = 0;
+  pickEl.innerHTML = '<p class="ptitle' + (intro ? ' in' : '') + '">' + esc(t('pick')) + '</p>' + groups.map(function(g, gi){
+    var gOff = gi - gMid;
+    var gy = gOff < 0 ? 28 : gOff > 0 ? -28 : 0;
+    var gd = Math.round(Math.abs(gOff) * 40);
+    var hasOn = g.items.some(function(p){ return p.id === active; });
+    var isOpen = pgrpPref[g.fam.id] === undefined ? true : !!pgrpPref[g.fam.id];
+    var cMid = (g.items.length - 1) / 2;
+    var rows = g.items.map(function(p, ci){
+      var meta = prodMeta(p), n = qtyOf(p.id); nq[p.id] = n;
+      var off = flatIdx - iMid, dist = Math.abs(off);
+      flatIdx++;
+      var fy = Math.round(-off * 15);
+      var fd = Math.round(45 + dist * 46);
+      var fx = Math.round(-(ci - cMid) * 16);
+      var fym = gy > 0 ? 10 : gy < 0 ? -10 : 0;
+      var openP = isOpenOf(p);
+      var priceHtml = openP ? (isLn() ? usdFmt(usdPriceOf(p)) : rp(unitPriceOf(p))) + ' <small>' + esc(t('per')) + '</small>' : esc(t('closed'));
+      var statCls = openP && p.stock > 0 ? 'pstat live' : 'pstat';
+      var statTxt = !openP ? t('closed') : (p.stock < 1 ? t('sold_s') : p.stock_auto ? 'Instan' : t('stk', { n:p.stock }));
+      var animStyle = intro ? ' style="--fy:' + fy + 'px;--fx:' + fx + 'px;--fym:' + fym + 'px;--fd:' + fd + 'ms"' : '';
+      return '<button type="button" class="pi' + (p.id === active ? ' on' : '') + (intro ? ' in' : '') + '" data-id="' + esc(p.id) + '" aria-label="' + esc(p.title) + '"' + ((!openP || p.stock < 1) && !n ? ' disabled' : '') + animStyle + '>'
+        + '<span class="ptier">' + esc(meta.tier) + '</span>'
+        + '<span class="pmeta"><span class="pprice">' + priceHtml + '</span><span class="' + statCls + '">' + esc(statTxt) + '</span></span>'
+        + (n ? '<span class="q' + (prevQ[p.id] !== n ? ' new' : '') + '">' + n + '</span>' : '')
+        + '</button>';
+    }).join('');
+    var gStyle = '--fam:var(' + g.fam.acc + ');--cols:' + (g.items.length > 3 ? 4 : Math.max(1, g.items.length)) + (intro ? ';--gy:' + gy + 'px;--gd:' + gd + 'ms' : '');
+    return '<div class="pgrp' + (hasOn ? ' has-on' : '') + (isOpen ? ' open' : '') + (intro ? ' in' : '') + '" style="' + gStyle + '">'
+      + '<button type="button" class="pgrp-h" data-fam="' + esc(g.fam.id) + '" aria-expanded="' + isOpen + '" aria-controls="pgrp-' + esc(g.fam.id) + '"><span class="pgrp-n"><span class="plogo">' + (ICON[g.fam.icon] || '') + '</span><span>' + esc(g.fam.name) + '</span></span><span class="pm" aria-hidden="true"></span></button>'
+      + '<div class="pgrp-b" id="pgrp-' + esc(g.fam.id) + '"><div class="pgrp-i"><div class="pgrp-list">' + rows + '</div></div></div></div>';
+  }).join('');
+  prevQ = nq;
+}
+function renderCard(p, swap){
+  var Q = st.quote, ln = isLn(), n = qtyOf(p.id), hi = maxQtyOf(p), openP = isOpenOf(p), out = !openP || hi < 1;
+  var gTier = !ln ? grosirMatch(p, n) : null;
+  var up = unitPriceOf(p, n), usdP = usdPriceOf(p);
+  var refPrice = gTier ? p.unit_price : p.mt_price;
+  var disc = !ln && openP && refPrice > up ? '<s>' + rp(refPrice) + '</s>' : '';
+  var badgeHtml = gTier
+    ? '<span class="gr-tag">' + esc(t('grosir_tag')) + ' &ge;' + gTier.min_qty + '</span>'
+    : (disc ? '<span class="off">' + t('save', { n:Q.discount_pct }) + '</span>' : '');
+  var priceMain = !openP ? '-'
+    : ln ? usdFmt(usdP) + ' <small>' + t('per') + '</small><span class="ln-badge">&approx; ' + rp(up) + '</span>'
+    : disc + rp(up) + ' <small>' + t('per') + '</small>' + badgeHtml;
+  var subTxt = ln ? (usdFmt(n * usdP) + ' &middot; ' + rp(n * up)) : rp(n * up);
+  var others = totalQty() - n, maxAllowed = Math.min(hi, Q.max_total - others);
+  var grosirBar = (!ln && openP && Array.isArray(p.grosir) && p.grosir.length)
+    ? '<div class="gr-bar"><span class="gr-lbl">' + esc(t('grosir_lbl')) + '</span><div class="gr-list">'
+      + p.grosir.map(function(tr){
+          var isOn = gTier && Number(gTier.min_qty) === Number(tr.min_qty);
+          var canSet = maxAllowed >= Number(tr.min_qty);
+          return '<button type="button" class="gr-pill' + (isOn ? ' on' : '') + '" data-gmin="' + Number(tr.min_qty) + '"' + (canSet ? '' : ' disabled') + '>'
+            + '&ge;' + Number(tr.min_qty) + ' &middot; ' + rp(tr.price)
+            + '</button>';
+        }).join('')
+      + '</div></div>'
+    : '';
+  var rechOk = RECH_RE.test(rechargeKey);
+  var stTokEach = p.is_st_token ? Number(p.tokens || 0) : 0;
+  var stTokTotal = stTokEach * Math.max(1, n);
+  var fmtTok = function(v){ v = Number(v)||0; if(v>=1e9) return (v/1e9).toFixed(2).replace(/\.?0+$/,'')+'B'; if(v>=1e6) return (v/1e6).toFixed(2).replace(/\.?0+$/,'')+'M'; if(v>=1e3) return (v/1e3).toFixed(1).replace(/\.0$/,'')+'K'; return String(v); };
+  var rechBox = p.is_st_token
+    ? '<div class="rech-box' + (rechOk ? ' locked' : '') + '">'
+      + '<label for="stRech">Isi Ulang / Recharge API Key' + (rechOk ? '' : ' (opsional)') + '</label>'
+      + (rechOk
+        ? '<div class="rech-lock" id="stRechLock"><span class="rech-ic" aria-hidden="true">\u26A1</span><code>' + esc(rechargeKey.slice(0, 10) + '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022' + rechargeKey.slice(-4)) + '</code><button type="button" class="rech-chg" id="stRechChg">Ganti</button></div>'
+          + '<p class="rech-hint">Terisi otomatis dari key aktif akunmu. Seluruh total token' + (stTokTotal ? ' (' + fmtTok(stTokTotal) + ')' : '') + ' masuk ke 1 key ini. Pilih Ganti untuk memakai key lain atau membuat key default baru.</p>'
+        : '<input id="stRech" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" pattern="^sk-st-[A-Za-z0-9]{24,64}$" placeholder="sk-st-..." value="">'
+          + '<p class="rech-hint">Kosongkan untuk membuat 1 API Key default (pembelian beberapa paket otomatis digabung ke 1 key' + (stTokTotal && n > 1 ? ', total ' + fmtTok(stTokTotal) + ' token' : '') + '). Isi key sk-st- lama jika ingin top-up saldo.</p>')
+      + '</div>'
+    : '';
+  var qtyLabel = p.is_st_token ? (LANG === 'en' ? 'Packages (combined into 1 key)' : 'Jumlah paket (masuk 1 key)') : t('qty');
+  var qtyHint = p.is_st_token && stTokTotal
+    ? (LANG === 'en' ? (n + 'x package = ' + fmtTok(stTokTotal) + ' tokens into 1 default key &middot; subtotal ' + subTxt) : (n + ' paket = ' + fmtTok(stTokTotal) + ' token ke 1 key default &middot; subtotal ' + subTxt))
+    : t('hint', { max:hi, sub:subTxt });
+  card.innerHTML = '<div' + (swap ? ' class="swap"' : '') + '><p class="kick">' + esc(ln ? t('kick_ln') : t('kick')) + '</p><h1>' + esc(p.title) + '</h1><p class="sub">' + t('lead') + '</p>'
+    + '<dl class="rows"><div><dt>' + t('price') + '</dt><dd class="big">' + priceMain + '</dd></div>'
+    + (ln ? '<div><dt>' + t('ln_rate_lbl') + '</dt><dd>' + rp(lnRate()) + ' / $1</dd></div>' : '')
+    + '<div><dt>' + t('stock') + '</dt><dd>' + (p.stock < 1 ? t('soldout') : (p.is_st_token ? 'Otomatis / Instan' : t('keys', { n:p.stock }))) + '</dd></div>'
+    + '<div><dt>' + t('due') + '</dt><dd>' + t('mins', { n:Q.ttl_min || 30 }) + '</dd></div></dl>'
+    + grosirBar
+    + rechBox
+    + (out ? '<div class="note bad">' + (openP ? t('out_open') : t('out_closed')) + '</div>'
+      : n < 1 ? '<button type="button" class="btn primary block" id="add" style="margin-top:18px">' + t('add') + '</button>'
+      : '<div class="qty"><label for="qty">' + qtyLabel + '</label><div class="step"><button type="button" id="dec" aria-label="' + ta('dec') + '">&minus;</button><input id="qty" type="number" inputmode="numeric" min="0" max="' + hi + '" value="' + n + '"><button type="button" id="inc" aria-label="' + ta('inc') + '"' + (n >= hi || totalQty() >= Q.max_total ? ' disabled' : '') + '>+</button></div></div><p class="hint">' + qtyHint + '</p>')
+    + '</div>';
+  var add = document.getElementById('add'), inp = document.getElementById('qty'), rInp = document.getElementById('stRech');
+  var rChg = document.getElementById('stRechChg');
+  if(rChg) rChg.onclick = function(){
+    setRechargeKey('');
+    renderCard(p, false); renderCart();
+    var ni = document.getElementById('stRech'); if(ni) ni.focus({ preventScroll:true });
+  };
+  if(rInp){
+    rInp.oninput = function(){ setRechargeKey(rInp.value); };
+    rInp.onchange = function(){ setRechargeKey(rInp.value); renderCart(); };
+  }
+  /* cegah render ganda: render ulang menghapus input yang sedang fokus, dan itu memicu change/blur lagi di tengah render */
+  var setting = false;
+  function set(v){ if(setting) return; setting = true; try{ setQty(p.id, v); renderForm(); } finally { setting = false; } }
+  if(add) add.onclick = function(){ set(1); };
+  var gpBtns = card.querySelectorAll('[data-gmin]');
+  for(var gi = 0; gi < gpBtns.length; gi++){
+    gpBtns[gi].onclick = function(){ set(parseInt(this.getAttribute('data-gmin'), 10)); };
+  }
+  if(inp){
+    document.getElementById('dec').onclick = function(){ set(n - 1); };
+    document.getElementById('inc').onclick = function(){ set(n + 1); };
+    inp.onchange = function(){ set(parseInt(inp.value, 10)); };
+    inp.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); set(parseInt(inp.value, 10)); } };
+  }
+}
+function renderCart(){
+  var Q = st.quote, ln = isLn(), ids = Object.keys(cartQ), tq = totalQty(), amt = totalIdrAmt(), usdTot = totalUsdAmt();
+  var oldPanel = cartEl.querySelector('.panel'), keepTop = oldPanel ? oldPanel.scrollTop : 0;
+  cartEl.innerHTML = '<p class="ptitle">' + esc(t('cart')) + '</p><div class="panel">' + (ids.length ? ids.map(function(id){
+    var p = P(id), qn = cartQ[id], g = !ln ? grosirMatch(p, qn) : null;
+    var unitTxt = ln ? usdFmt(usdPriceOf(p)) : rp(unitPriceOf(p, qn));
+    var subTxt = ln ? usdFmt(qn * usdPriceOf(p)) : rp(qn * unitPriceOf(p, qn));
+    var rechTag = (p && p.is_st_token && RECH_RE.test(rechargeKey)) ? '<span class="gr-tag rech-tag" title="Top-up ke key …' + esc(rechargeKey.slice(-6)) + '">⚡ Top-up</span>' : '';
+    return '<div class="ci" data-id="' + esc(id) + '"><span class="ci-main"><span class="ci-t"><b title="' + esc(p.title) + '">' + esc(p.title) + '</b>' + (g ? '<span class="gr-tag">' + esc(t('grosir_tag')) + '</span>' : '') + rechTag + '</span><small>' + qn + ' &times; ' + unitTxt + '</small></span><span class="ci-r"><span class="ci-sub">' + subTxt + '</span><button type="button" class="x" data-rm="' + esc(id) + '" aria-label="' + ta('rm') + '">&times;</button></span></div>';
+  }).join('') : '<p class="sub">' + t('empty') + '</p>') + '</div>'
+    + dcBox() + tgBox() + '<p class="foot">' + esc(ln ? t('foot_ln') : t('foot')) + '</p>';
+  var newPanel = cartEl.querySelector('.panel'); if(newPanel && keepTop) newPanel.scrollTop = keepTop;
+  var need = dcNeeded() && !dcReady(), low = tq > 0 && amt < Q.min_amount;
+  var payAmtLabel = ln ? (usdFmt(usdTot) + ' (' + rp(amt) + ')') : rp(amt);
+  var label = PAY_OFF ? t('pay_off') : !tq ? t('pay_none') : need ? t('pay_dc') : low ? t('pay_min', { x:rp(Q.min_amount) }) : t('pay_go', { x:payAmtLabel });
+  var totalRight = ln
+    ? '<span style="display:grid;justify-items:end"><b id="total">' + usdFmt(usdTot) + '</b>' + (tq ? '<small class="total-sub">&approx; ' + rp(amt) + '</small>' : '') + '</span>'
+    : '<b id="total">' + rp(lastAmt) + '</b>';
+  payEl.innerHTML = '<button type="button" class="total" id="totalBtn"' + (tq ? '' : ' disabled') + ' aria-label="' + ta('total_aria') + '"><span>' + t('total', { n:tq }) + (tq ? '<small class="rv-h">' + t('more') + ' &rsaquo;</small>' : '') + '</span>' + totalRight + '</button>'
+    + '<button type="button" class="btn ' + (PAY_OFF ? 'off' : 'primary') + ' block" id="payBtn"' + (PAY_OFF || !tq || need || low ? ' disabled' : '') + '>' + label + '</button>';
+  if(!ln) tween(document.getElementById('total'), amt);
+  else lastAmt = amt;
+  document.getElementById('totalBtn').onclick = showReview;
+  document.getElementById('payBtn').onclick = pay;
+  bindDc();
+}
+function renderForm(swap){
+  var p = P(active) || st.quote.products[0]; active = p.id; app.classList.remove('solo', 'qris-wide', 'paid-fit');
+  card.style.setProperty('--acc', 'var(' + (/^anthropic/.test(p.id) ? '--kaki' : /^st-/.test(p.id) ? '--kin' : '--wakatake') + ')');
+  renderModeSwitch(); renderPick(); renderCard(p, swap); renderCart(); sSave(); syncTgBack();
+}
+/* Tombol Bayar: server membuat order QRIS dinamis, timer 15 menit mulai dari sini, lalu tampilkan QR langsung di halaman */
+function pay(){
+  if(PAY_OFF || st.busy) return; st.busy = true;
+  var rInp = document.getElementById('stRech');
+  if(rInp) setRechargeKey(rInp.value);
+  var items = [], exp = {}, ln = isLn(), hasSt = false;
+  for(var k in cartQ){ var pk = P(k); if(pk && pk.is_st_token) hasSt = true; items.push({ p:k, qty:cartQ[k] }); exp[k] = unitPriceOf(pk, cartQ[k]); }
+  if(hasSt && rechargeKey && !RECH_RE.test(rechargeKey)){
+    st.busy = false;
+    openModal('bad', t('notice'), 'Format API Key tujuan recharge tidak valid (harus sk-st-...).');
+    return;
+  }
+  var b = document.getElementById('payBtn'); b.disabled = true; b.textContent = t('paying');
+  var payload = { items:items, expected:exp, mode: ln ? 'ln' : 'local' };
+  if(hasSt && RECH_RE.test(rechargeKey)) payload.recharge_key = rechargeKey;
+  post('/api/shop/checkout', payload).then(function(r){
+    var j = r.j || {};
+    if(r.s === 200 && j.ok && j.token){
+      saveToken(j.token);
+      var e = j.expires_at ? new Date(j.expires_at).getTime() : NaN;
+      var dcLinked = !!(st.quote && st.quote.discord && st.quote.discord.linked);
+      pendAdd(j.token, isFinite(e) ? e : Date.now() + ((st.quote.ttl_min || 15) * 60000), j.invoice || '', dcLinked);
+      st.busy = false;
+      TOKEN = j.token;
+      CANCELLED = false;
+      pollUntil = 0;
+      renderedPendingInv = '';
+      fetchOrder(true);
+      return;
+    }
+    st.busy = false;
+    if(j.reason === 'price_changed'){
+      var lines = [];
+      if(ln && j.usd_rate && st.quote && st.quote.ln) st.quote.ln.rate = j.usd_rate;
+      for(var id in j.prices){
+        var p = P(id); if(!p) continue;
+        var curUnit = unitPriceOf(p, cartQ[id]);
+        var nextUnit = j.prices[id].unit_price;
+        lines.push(esc(p.title) + ': ' + rp(curUnit) + ' &rarr; <b>' + rp(nextUnit) + '</b>');
+        if(ln){
+          p.ln_unit_price = j.prices[id].ln_unit_price || nextUnit;
+          if(j.prices[id].usd_price != null) p.usd_price = j.prices[id].usd_price;
+        }
+        else {
+          p.unit_price = j.prices[id].base_unit_price != null ? j.prices[id].base_unit_price : nextUnit;
+          p.mt_price = j.prices[id].mt_price || p.mt_price;
+          if(Array.isArray(j.prices[id].grosir)) p.grosir = j.prices[id].grosir;
+        }
+      }
+      renderForm(); openModal('bad', t('price_chg'), lines.join('<br>') + '<br>' + t('price_chg_b')); return;
+    }
+    if(j.reason === 'discord_required' || j.reason === 'discord_dm' || j.reason === 'discord_off'){
+      post('/api/discord/status', {}).then(function(s){ dcRefresh(s.j); st.notice = esc(j.message || ''); });
+      return;
+    }
+    if(j.reason === 'stock'){
+      var q2 = P(j.product); if(q2){ q2.srv_cap = Math.max(0, Number(j.stock) || 0); normStock(st.quote); setQty(q2.id, qtyOf(q2.id)); }
+      renderForm(); openModal('bad', t('stock_chg'), esc(j.message || t('stock_chg_b'))); return;
+    }
+    renderForm();
+    openModal('bad', t('pay_fail'), esc(j.message || (r.s === 0 ? t('pay_fail_off') : t('pay_fail_x'))));
+  });
+}
+function startForm(){
+  loadQuote().then(function(r){
+    var j = r.j || {};
+    if(r.s === 200 && j.ok){
+      st.quote = j;
+      normStock(st.quote);
+      PAY_OFF = !!j.checkout_disabled;
+      var c = q.get('cart'), qq = parseInt(q.get('qty'), 10);
+      if(c) c.split(',').forEach(function(x){ var a = x.split(':'); if(P(a[0])) setQty(a[0], parseInt(a[1], 10)); });
+      else {
+        /* sesi checkout: pulihkan keranjang kalau user pergi ke beranda lalu kembali */
+        var s = sGet();
+        if(s){
+          /* produk yang dulu terpilih otomatis (bukan pilihan pengguna) tidak ikut dipulihkan kalau pengguna datang membawa produk lain */
+          var dropAuto = !!(s.auto && PID && P(PID) && PID !== s.auto);
+          for(var k in s.cart){ if(dropAuto && k === s.auto) continue; if(P(k)) setQty(k, parseInt(s.cart[k], 10)); }
+          if(!dropAuto && s.auto && P(s.auto) && !(PID && P(PID))) autoId = s.auto;
+          if(s.active && P(s.active) && !(dropAuto && s.active === s.auto)) active = s.active;
+        }
+      }
+      if(PID && P(PID)){
+        active = PID;
+        if(!qtyOf(PID) && (!c || !totalQty())) setQty(PID, qq > 0 ? qq : 1);
+        else if(!c && q.has('qty') && qq > 0) setQty(PID, qq);
+      }
+      if(!totalQty()){ var f0 = j.products.filter(function(p){ return isOpenOf(p) && p.stock > 0; })[0]; if(f0){ active = f0.id; setQty(f0.id, 1); autoId = f0.id; } }
+      renderForm(); renderPend(); syncPendingFromServer();
+      var f = q.get('discord'), tf = q.get('telegram');
+      if(f){
+        var FL = { ok:[true, t('fl_ok')], dm:[false, t('fl_dm')], denied:[false, t('fl_denied', { over:j.discord ? j.discord.over : 50 })], err:[false, t('fl_err', { why:q.get('why') })] };
+        if(FL[f]) openModal(FL[f][0] ? 'ok' : 'bad', FL[f][0] ? t('success') : t('notice'), esc(FL[f][1]));
+        try{ history.replaceState(null, '', '/bayar?p=' + encodeURIComponent(active)); }catch(e){}
+      } else if(tf){
+        var TFL = { ok:[true, t('tg_fl_ok')], err:[false, t('tg_fl_err', { why:q.get('why') })] };
+        if(TFL[tf]) openModal(TFL[tf][0] ? 'ok' : 'bad', TFL[tf][0] ? t('success') : t('notice'), esc(TFL[tf][1]));
+        try{ history.replaceState(null, '', '/bayar?p=' + encodeURIComponent(active)); }catch(e){}
+      }
+      return;
+    }
+    fail(r.s === 503 ? t('closed_t') : t('load_t'), j.message || t('retry_b'));
+  });
+}
+
+/* ---------- status order (?t=) ---------- */
+var poll = 0, pollUntil = 0, renderedPendingInv = '';
+function stopPoll(){ if(poll){ clearTimeout(poll); poll = 0; } }
+function formatHighlightAmount(payAmt, uniqueCode){
+  var formatted = rp(payAmt);
+  if(!uniqueCode || uniqueCode <= 0) return esc(formatted);
+  var digits = String(uniqueCode).length;
+  if(formatted.length <= digits) return '<span class="qr-u">' + esc(formatted) + '</span>';
+  return esc(formatted.slice(0, formatted.length - digits)) + '<span class="qr-u">' + esc(formatted.slice(formatted.length - digits)) + '</span>';
+}
+function exportQrisPng(o){
+  var src = document.getElementById('qrCanvas');
+  if(!src || !window.QRCodeGen) return;
+  var pad = 28, topH = 54, botH = 62;
+  var out = document.createElement('canvas');
+  out.width = src.width + pad * 2;
+  out.height = src.height + topH + botH;
+  var c = out.getContext('2d');
+  c.fillStyle = '#FFFFFF';
+  c.fillRect(0, 0, out.width, out.height);
+  c.fillStyle = '#0F1D44';
+  c.font = 'bold 16px system-ui, sans-serif';
+  c.textAlign = 'center';
+  c.fillText(o.merchant_name || 'QRIS DANA', out.width / 2, 28);
+  c.fillStyle = '#555555';
+  c.font = '12px monospace';
+  c.fillText(o.invoice, out.width / 2, 46);
+  c.drawImage(src, pad, topH);
+  c.fillStyle = '#D5391F';
+  c.font = 'bold 22px system-ui, sans-serif';
+  c.fillText(rp(o.pay_amount || o.amount), out.width / 2, topH + src.height + 30);
+  c.fillStyle = '#666666';
+  c.font = '11px system-ui, sans-serif';
+  c.fillText('athhj.my.id · QRIS', out.width / 2, topH + src.height + 49);
+  var url = out.toDataURL('image/png');
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'qris-' + o.invoice + '.png';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+function summary(o){
+  var payAmt = o.pay_amount || o.amount;
+  var lnRow = (o.payment_mode === 'ln' && o.usd_amount)
+    ? '<div><dt>' + esc(t('ln_usd_lbl')) + '</dt><dd>' + esc(usdFmt(o.usd_amount)) + (o.usd_rate ? ' <small>(' + esc(rp(o.usd_rate)) + '/$)</small>' : '') + '</dd></div>'
+    : '';
+  var uRow = (o.unique_code && o.unique_code > 0)
+    ? '<div><dt>' + t('qris_base') + '</dt><dd>' + rp(o.amount) + '</dd></div><div><dt>' + t('qris_unique') + '</dt><dd>+' + rp(o.unique_code) + '</dd></div>'
+    : '';
+  return '<dl class="rows"><div><dt>' + t('prod') + '</dt><dd>' + esc(o.title) + '</dd></div><div><dt>' + t('qty_s') + '</dt><dd>' + t('keys', { n:o.qty }) + '</dd></div>'
+    + lnRow + uRow
+    + '<div><dt>' + t('total_s') + '</dt><dd class="big">' + rp(payAmt) + '</dd></div><div><dt>' + t('invoice') + '</dt><dd style="font-family:var(--font-mono);font-size:13px">' + esc(o.invoice) + '</dd></div></dl>';
+}
+function renderOrder(o){
+  syncTgBack();
+  card.style.setProperty('--acc', 'var(' + (/^anthropic/.test(o.product_id) ? '--kaki' : /^st-/.test(o.product_id) ? '--kin' : '--wakatake') + ')');
+  var expMs = o.expires_at ? new Date(o.expires_at).getTime() : NaN;
+  if(o.status === 'pending' || o.status === 'verifying'){ if(TOKEN && isFinite(expMs) && expMs > Date.now() - 86400000) pendAdd(TOKEN, expMs, o.invoice, !!o.discord_bound); }
+  else if(TOKEN) pendRemove(TOKEN);
+  if(o.status === 'paid'){
+    setRechargeKey('');
+    renderedPendingInv = '';
+    sClear();
+    var isRech = Array.isArray(o.items) && o.items.some(function(it){ return !!it.recharge; });
+    var isStOnly = !!o.st_only || (Array.isArray(o.items) && o.items.length > 0 && o.items.every(function(it){ return /^st-/i.test(String(it.id || it.p || '')); }));
+    var short = o.delivered < o.qty;
+    if(o.discord === 'pending' && !isStOnly && !short && Date.now() < (pollUntil || (pollUntil = Date.now() + 3 * 60 * 1000))){ stopPoll(); poll = setTimeout(function(){ fetchOrder(false); }, 3000); }
+    else stopPoll();
+    var guestRow = (!o.discord && !o.deleted_at && !(isStOnly && o.discord_bound))
+      ? '<div class="guest-acts" id="guestActs">'
+        + '<button type="button" class="guest-btn" id="gDl" disabled>' + ICON.dl + '<span>' + esc(t('g_dl')) + '</span></button>'
+        + '<button type="button" class="guest-btn" id="gAcc" disabled>' + ICON.login + '<span>' + esc(t('g_acc')) + '</span></button>'
+        + '<button type="button" class="guest-btn" id="gCopy" disabled>' + ICON.copy + '<span>' + esc(t('g_copy')) + '</span></button>'
+        + '</div><div id="gErr"></div>'
+      : '';
+    var paidMsg = isStOnly
+      ? (LANG === 'en' ? 'Token balance has been added straight to your Dashboard Token!' : 'Saldo token otomatis ditambahkan ke Dashboard Token kamu!')
+      : (isRech ? 'Top-up saldo token berhasil ditambahkan ke API Key kamu!'
+        : (short ? t('paid_short', { d:o.delivered, q:o.qty }) : (o.discord ? t('paid_dc') : t('paid_full'))));
+    var paidNote = isStOnly
+      ? '<div class="note ok">' + (LANG === 'en' ? 'No Discord DM needed. Check your updated balance anytime in Dashboard Token.' : 'Tidak perlu kirim ke Discord. Cek saldo token terbarumu langsung di Dashboard Token.') + '</div>'
+      : (o.discord === 'sent' ? '<div class="note ok">' + t('dc_sent') + '</div>'
+        : o.discord === 'pending' ? '<div class="note">' + (short ? t('dc_pend_short') : t('dc_pend')) + t('dc_pend_tail') + '</div>'
+        : '<div class="note ok">' + t('stored') + '</div>');
+    var primaryHref = isStOnly ? '/?akun=token' : '/?akun=invoice';
+    var primaryLbl = isStOnly ? (LANG === 'en' ? 'Open Dashboard Token' : 'Buka Dashboard Token') : t('view_keys');
+    show('<div class="center"><div class="ico ok">' + ICON.ok + '</div><h1>' + t('paid_t') + '</h1><p class="sub">' + paidMsg + '</p></div>'
+      + summary(o)
+      + paidNote
+      + guestRow
+      + '<div class="actions"><a class="btn primary block" href="' + primaryHref + '">' + esc(primaryLbl) + '</a><a class="btn block" href="/">' + esc(t('home')) + '</a></div>', 'paid-fit');
+    if(!o.discord && !o.deleted_at && !(isStOnly && o.discord_bound) && TOKEN){
+      (function loadGuestKeys(retryLeft){
+        post('/api/shop/keys', { t:TOKEN }).then(function(kr){
+          var ks = (kr.s === 200 && kr.j && Array.isArray(kr.j.keys)) ? kr.j.keys : [];
+          var fls = (kr.s === 200 && kr.j && Array.isArray(kr.j.files)) ? kr.j.files : [];
+          if(!fls.length && ks.length) fls = [{ name:'key-' + o.invoice + '.txt', text:ks.join('\n') + '\n' }];
+          var gd = document.getElementById('gDl'), ga = document.getElementById('gAcc'), gc = document.getElementById('gCopy'), ge = document.getElementById('gErr');
+          if(!ks.length && !fls.length){
+            if(kr.s === 200 && kr.j && kr.j.decrypt_error){
+              if(ge) ge.innerHTML = '<div class="note bad">' + esc(t('g_decrypt_err')) + '</div>';
+              return;
+            }
+            if(retryLeft > 0){ setTimeout(function(){ loadGuestKeys(retryLeft - 1); }, 1500); return; }
+            if(ge){
+              ge.innerHTML = '<div class="note">' + esc(t('g_keys_pending')) + ' <button type="button" class="link" id="gRetryBtn" style="margin:0;padding:0">' + esc(t('g_retry')) + '</button></div>';
+              var rb = document.getElementById('gRetryBtn');
+              if(rb) rb.onclick = function(){ ge.innerHTML = ''; loadGuestKeys(0); };
+            }
+            return;
+          }
+          if(ge) ge.innerHTML = '';
+          if(gd){
+            gd.disabled = false;
+            gd.onclick = function(){
+              fls.forEach(function(f, idx){
+                setTimeout(function(){
+                  var blob = new Blob([f.text], { type:'text/plain;charset=utf-8' });
+                  var u = URL.createObjectURL(blob), a = document.createElement('a');
+                  a.href = u; a.download = f.name;
+                  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                  setTimeout(function(){ URL.revokeObjectURL(u); }, 2000);
+                }, idx * 180);
+              });
+            };
+          }
+          if(ga){
+            ga.disabled = false;
+            ga.onclick = function(){
+              var imp = JSON.stringify({ keys:ks, ts:Date.now() });
+              try{ sessionStorage.setItem('rt_import_keys', imp); }catch(e){}
+              try{ localStorage.setItem('rt_import_keys', imp); }catch(e){}
+              location.href = '/?akun=invoice';
+            };
+          }
+          if(gc){
+            gc.disabled = false;
+            gc.onclick = function(){
+              copyText(ks.join('\n')).then(function(ok){
+                if(ok){
+                  var sp = gc.querySelector('span');
+                  if(sp){ sp.textContent = t('g_copied'); setTimeout(function(){ sp.textContent = t('g_copy'); }, 1800); }
+                  post('/api/shop/copied', { t:TOKEN });
+                } else if(ge){
+                  ge.innerHTML = '<div class="note bad">' + esc(t('g_copy_fail')) + '</div>';
+                }
+              });
+            };
+          }
+        });
+      })(1);
+    }
+    return;
+  }
+  if(o.status === 'verifying'){
+    renderedPendingInv = '';
+    show('<div class="center"><div class="ico"><div class="spin"></div></div><h1>' + t('verify_t') + '</h1><p class="sub">' + t('verify_b') + '</p></div>' + summary(o), 'paid-fit');
+    return;
+  }
+  if(o.status === 'pending'){
+    if(renderedPendingInv === o.invoice && document.getElementById('qrCanvas')){
+      ensureTick();
+      return;
+    }
+    renderedPendingInv = o.invoice;
+    var payAmt = o.pay_amount || o.amount;
+    var isLnOrder = o.payment_mode === 'ln';
+    var cd = isFinite(expMs) && expMs > Date.now() - 86400000 ? '<div class="cd"><span>' + t('cd_label') + '</span><b data-cd="' + expMs + '">' + fmtCd(expMs - Date.now()) + '</b></div>' : '';
+    var qrUsdPill = (isLnOrder && o.usd_amount)
+      ? '<span class="qr-usd">&approx; ' + esc(usdFmt(o.usd_amount)) + (o.usd_rate ? ' &middot; ' + esc(rp(o.usd_rate)) + '/$' : '') + '</span>'
+      : '';
+    var qrBlock = o.qris_payload
+      ? '<div class="qr-box">'
+        + '<span class="qr-merch">' + ICON.shield + '<span>' + esc(o.merchant_name || o.payment_method || 'QRIS DANA') + '</span></span>'
+        + '<div class="qr-canvas-wrap"><canvas id="qrCanvas" aria-label="' + ta('qris_title') + '"></canvas></div>'
+        + '<div class="qr-amt">' + formatHighlightAmount(payAmt, o.unique_code) + '</div>'
+        + qrUsdPill
+        + '<div class="qr-btns"><button type="button" class="btn primary" id="copyAmt">' + esc(t('qris_copy')) + '</button><button type="button" class="btn" id="dlQr">' + esc(t('qris_dl')) + '</button></div>'
+        + '</div>'
+      : '';
+    var pendTitle = CANCELLED ? t('canc_t') : (isLnOrder ? t('verify_ln_t') : t('verify_t'));
+    var pendBody = CANCELLED ? t('canc_b', { c:clock(o.expires_at) }) : (isLnOrder ? t('verify_ln_b') : t('verify_b'));
+    var qrNote = o.qris_payload ? '<div class="note">' + esc(isLnOrder ? t('qris_ln_note') : t('qris_exact_note')) + '</div>' : '';
+    var rightCol = '<div class="qr-right">'
+      + '<div class="qr-head"><div class="ico">' + (CANCELLED ? ICON.clock : ICON.shield) + '</div><div><h1>' + pendTitle + '</h1>'
+      + '<p class="sub">' + pendBody + '</p></div></div>'
+      + cd + summary(o)
+      + qrNote
+      + '<div class="actions"><button type="button" class="btn primary block" id="checkNow">' + esc(t('qris_check')) + '</button><button type="button" class="btn block" id="cancel">' + t('cancel') + '</button></div>'
+      + '</div>';
+    if(o.qris_payload){
+      show('<div class="qr-split">' + qrBlock + rightCol + '</div>', 'qris-wide');
+    } else {
+      show('<div class="center"><div class="ico">' + (CANCELLED ? ICON.clock : '<div class="spin"></div>') + '</div><h1>' + (CANCELLED ? t('canc_t') : t('verify_t')) + '</h1>'
+        + '<p class="sub">' + (CANCELLED ? t('canc_b', { c:clock(o.expires_at) }) : t('wait_b', { c:clock(o.expires_at) })) + '</p></div>'
+        + cd + summary(o)
+        + '<div class="actions"><button type="button" class="btn primary block" id="checkNow">' + esc(t('qris_check')) + '</button><button type="button" class="btn block" id="cancel">' + t('cancel') + '</button></div>');
+    }
+    var qrc = document.getElementById('qrCanvas');
+    if(qrc && o.qris_payload && window.QRCodeGen){
+      try{ window.QRCodeGen.drawToCanvas(qrc, o.qris_payload, { ecc:'M', scale:6, margin:4 }); }catch(e){}
+    }
+    var cp = document.getElementById('copyAmt');
+    if(cp) cp.onclick = function(){
+      copyText(String(payAmt)).then(function(ok){
+        if(ok){ cp.textContent = t('qris_copied'); setTimeout(function(){ cp.textContent = t('qris_copy'); }, 1800); }
+      });
+    };
+    var dl = document.getElementById('dlQr');
+    if(dl) dl.onclick = function(){ exportQrisPng(o); };
+    var ck = document.getElementById('checkNow');
+    if(ck) ck.onclick = function(){ ck.disabled = true; fetchOrder(false); setTimeout(function(){ if(ck) ck.disabled = false; }, 1200); };
+    var c = document.getElementById('cancel'); if(c) c.onclick = cancelOrder;
+    ensureTick();
+    return;
+  }
+  renderedPendingInv = '';
+  stopPoll();
+  var map = { expired:[t('exp_t'), t('exp_b')], cancelled:[t('cx_t'), t('cx_b')], failed:[t('fx_t'), t('fx_b')] };
+  var m = map[o.status] || [t('na_t'), t('na_b') + esc(o.status)];
+  show('<div class="center"><div class="ico bad">' + ICON.bad + '</div><h1>' + m[0] + '</h1><p class="sub">' + m[1] + '</p></div>' + summary(o)
+    + '<div class="actions"><a class="btn primary block" href="/bayar?p=' + encodeURIComponent(o.product_id) + '">' + t('buy_again') + '</a><a class="btn block" href="/">' + t('home') + '</a></div>', 'paid-fit');
+}
+function cancelOrder(){
+  var b = document.getElementById('cancel'); if(b){ b.disabled = true; b.textContent = t('cancelling'); }
+  post('/api/shop/cancel', { t:TOKEN }).then(function(r){
+    var j = r.j || {};
+    if(r.s === 403){
+      if(b){ b.disabled = false; b.textContent = t('cancel'); }
+      openPendAuthModal(j.message || t('dc_unlinked_b'));
+      return;
+    }
+    CANCELLED = false; pendRemove(TOKEN); fetchOrder(true);
+  });
+}
+function fetchOrder(first){
+  post('/api/shop/order', { t:TOKEN }).then(function(r){
+    var j = r.j || {};
+    if(r.s === 200 && j.ok){
+      renderOrder(j.order);
+      if(j.order.status === 'pending' || j.order.status === 'verifying'){
+        if(!pollUntil) pollUntil = Date.now() + 15 * 60 * 1000;
+        if(Date.now() < pollUntil){ stopPoll(); poll = setTimeout(function(){ fetchOrder(false); }, 3000); }
+      }
+      return;
+    }
+    if(r.s === 403){
+      stopPoll();
+      fail(t('notice'), j.message || t('dc_unlinked_b'), '<a class="btn primary" href="' + dcLink() + '">' + esc(t('dc_auth')) + '</a>');
+      return;
+    }
+    if(r.s === 404){ pendRemove(TOKEN); fail(t('nf_t'), t('nf_b')); return; }
+    if(first) fail(t('load_t'), t('conn_b'));
+    else { stopPoll(); poll = setTimeout(function(){ fetchOrder(false); }, 5000); }
+  });
+}
+
+/* batal tanpa token di link: cari order pending terbaru untuk produk ini dari browser ini */
+function resolveToken(){
+  var list = tokens();
+  if(!list.length) return Promise.resolve('');
+  return post('/api/shop/orders', { tokens:list }).then(function(r){
+    var os = (r.j && r.j.orders) || [];
+    for(var i = 0; i < os.length; i++){ if(os[i].status === 'pending' && (!PID || os[i].product_id === PID)) return os[i].token; }
+    return '';
+  });
+}
+
+if(isTgApp){
+  if(tgWa.BackButton){
+    try{
+      tgWa.BackButton.onClick(function(){
+        if(modal.classList.contains('open')) closeModal();
+        else if(viewMode === 'history') setViewMode('checkout');
+        else if(TOKEN){ TOKEN = ''; CANCELLED = false; stopPoll(); startForm(); }
+      });
+    }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(!href || href.charAt(0) === '#') return;
+    if(a.classList.contains('brand')){
+      e.preventDefault();
+      if(viewMode === 'history') setViewMode('checkout');
+      else if(TOKEN){ TOKEN = ''; CANCELLED = false; stopPoll(); startForm(); }
+      return;
+    }
+    var u;
+    try{ u = new URL(a.href, location.href); }catch(err){ return; }
+    if(u.origin === location.origin){
+      var pn = u.pathname.replace(/\/+$/, '') || '/';
+      if(pn === '/' && a.closest('.actions')){
+        e.preventDefault(); TOKEN = ''; CANCELLED = false; stopPoll(); startForm(); return;
+      }
+      if(pn === '/bayar') return;
+      e.preventDefault(); openExt(u.href); return;
+    }
+    if(u.protocol === 'https:'){ e.preventDefault(); openExt(u.href); }
+  });
+  var onTgReturn = function(){
+    if(document.hidden) return;
+    if(TOKEN) fetchOrder(false);
+    else if(st.quote) post('/api/discord/status', {}).then(function(r){ if(r.s === 200 && r.j) dcRefresh(r.j); });
+  };
+  document.addEventListener('visibilitychange', onTgReturn);
+  try{ if(typeof tgWa.onEvent === 'function') tgWa.onEvent('activated', onTgReturn); }catch(e){}
+}
+if(TOKEN){ saveToken(TOKEN); try{ history.replaceState(null, '', '/bayar' + (PID ? '?p=' + encodeURIComponent(PID) : '')); }catch(e){} fetchOrder(true); }
+else if(CANCELLED){
+  resolveToken().then(function(tk){ if(tk){ TOKEN = tk; fetchOrder(true); } else startForm(); });
+}
+else startForm();
+window.addEventListener('pageshow', function(e){ if(e.persisted){ if(TOKEN) fetchOrder(false); else renderPend(); } });
+})();
+</script>
+</body>
+</html>

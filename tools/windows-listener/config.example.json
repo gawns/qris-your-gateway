@@ -1,0 +1,21 @@
+{
+  "notify_url": "https://example.com/api/payment/notify",
+  "heartbeat_url": "https://example.com/api/payment/heartbeat",
+  "webhook_secret": "GANTI_DENGAN_PAYMENT_WEBHOOK_SECRET",
+  "device_id": "rdp-win-01",
+  "adb_path": "",
+  "adb_targets": [
+    "127.0.0.1:5555",
+    "127.0.0.1:5557",
+    "127.0.0.1:62001",
+    "127.0.0.1:7555",
+    "127.0.0.1:16384"
+  ],
+  "allowed_packages": [
+    "id.dana",
+    "com.gojek.gopaymerchant",
+    "com.gojek.gobiz"
+  ],
+  "poll_interval_ms": 2000,
+  "heartbeat_interval_sec": 300
+}

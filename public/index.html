@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Example Store — QRIS DANA Payment Gateway</title>
+  <link rel="icon" href="/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #1c2541;
+      --accent: #118eea;
+      --ok: #2ec4b6;
+      --text: #edf2f4;
+      --muted: #8d99ae;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(17,142,234,0.18); color: #67c2ff; font-size: 12px; font-weight: 700; }
+    h1 { margin: 8px 0 4px; font-size: 26px; }
+    .sub { color: var(--muted); margin: 0; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card h2 { margin: 0; font-size: 17px; }
+    .price { font-size: 22px; font-weight: 800; color: #67c2ff; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 16px; border-radius: 10px; border: 0; cursor: pointer;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.secondary { background: rgba(255,255,255,0.08); color: var(--text); }
+    .box {
+      margin-top: 28px; padding: 18px; border-radius: 14px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    }
+    code { background: rgba(0,0,0,0.35); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">EXAMPLE APLIKASI · QRIS DANA</span>
+        <h1>Demo Toko &amp; Payment Gateway</h1>
+        <p class="sub">Pilih produk di bawah untuk membuka halaman checkout <code>/bayar</code> dengan QRIS Dinamis DANA + Auto-Approve.</p>
+      </div>
+      <a class="btn secondary" href="/bayar">Buka Halaman /bayar</a>
+    </header>
+
+    <div id="status" class="sub">Memuat daftar produk dari <code>GET /api/shop/quote</code>...</div>
+    <div id="products" class="grid"></div>
+
+    <div class="box">
+      <strong>Alur Payment Gateway yang aktif:</strong>
+      <ol style="margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--muted)">
+        <li>Pembeli klik <b>Beli via QRIS DANA</b> &rarr; Worker membuat order, alokasi kode unik (+1..+999), generate payload QRIS EMVCo dinamis, &amp; kirim notif Pending ke Owner Telegram Bot (<code>cf1</code>).</li>
+        <li>Pembeli scan QRIS menggunakan DANA / e-wallet / m-banking apa saja.</li>
+        <li>Aplikasi Listener (Android APK / Windows RDP EXE) membaca notifikasi <b>DANA Bisnis (<code>id.dana</code>)</b> dan mengirim POST bertanda tangan HMAC-SHA256 ke <code>/api/payment/notify</code>.</li>
+        <li>Worker melakukan <b>Auto-Approve</b>: order lunas, stok terkirim, pesan Telegram Owner otomatis di-edit jadi Lunas, dan embed ringkasan terkirim ke <b>Discord Webhook</b>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    const rp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+    fetch('/api/shop/quote', { cache: 'no-store' })
+      .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        const statusEl = document.getElementById('status');
+        const listEl = document.getElementById('products');
+        if (!ok || !j.ok || !Array.isArray(j.products)) {
+          statusEl.textContent = (j && j.message) || 'Checkout belum siap (pastikan D1 migration & price_cache / ST Token sudah disiapkan).';
+          return;
+        }
+        statusEl.textContent = 'Produk aktif (' + j.products.filter((p) => p.open).length + ' tersedia):';
+        listEl.innerHTML = j.products.map((p) => {
+          const ready = p.open && (p.is_st_token || p.stock > 0);
+          const priceTxt = p.unit_price ? rp(p.unit_price) : 'Tutup';
+          const stockTxt = p.is_st_token ? 'Stok Virtual (Auto)' : ('Stok: ' + p.stock);
+          return '<div class="card">'
+            + '<div><h2>' + p.title + '</h2>'
+            + '<div class="price">' + priceTxt + '</div>'
+            + '<div class="meta">' + stockTxt + ' · ID: <code>' + p.id + '</code></div></div>'
+            + '<a class="btn" href="/bayar?p=' + encodeURIComponent(p.id) + '" '
+            + (ready ? '' : 'style="pointer-events:none;opacity:0.45"') + '>'
+            + (ready ? 'Beli via QRIS DANA' : 'Tidak Tersedia') + '</a>'
+            + '</div>';
+        }).join('');
+      })
+      .catch(() => {
+        document.getElementById('status').textContent = 'Gagal memuat /api/shop/quote.';
+      });
+  </script>
+</body>
+</html>

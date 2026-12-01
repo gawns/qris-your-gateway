@@ -1,0 +1,18 @@
+{
+  "name": "qris-dana-payment-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted QRIS DANA Payment Gateway + Auto Approve Listener + Admin Telegram Bot + Discord Webhook",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --import ./test/hooks.mjs --test test/qris-gateway.test.js",
+    "example": "node --import ./test/hooks.mjs example/demo-e2e-dana.mjs",
+    "register:telegram": "node scripts/register-telegram.mjs",
+    "register:discord": "node scripts/register-discord.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  }
+}

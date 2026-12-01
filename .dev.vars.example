@@ -1,0 +1,35 @@
+# Salin menjadi .dev.vars untuk dev lokal (`npm run dev` / `wrangler dev`). JANGAN di-commit.
+# Di Cloudflare Production, set lewat: npx wrangler secret put <NAMA_SECRET>
+
+# === Wajib untuk Enkripsi Stok & Webhook Listener ===
+SESSION_SECRET=ganti-dengan-string-acak-minimal-32-karakter
+STOCK_SECRET=ganti-dengan-string-acak-minimal-32-karakter
+PAYMENT_WEBHOOK_SECRET=ganti-dengan-secret-hmac-minimal-32-karakter
+
+# === QRIS DANA (EMVCo Static QRIS Payload dari DANA Bisnis kamu) ===
+# Ambil payload teks QRIS statis DANA kamu (diawali 000201... berakhir 6304XXXX)
+QRIS_STATIC_PAYLOAD=
+QRIS_MERCHANT_NAME=DANA BISNIS STORE
+QRIS_ALLOWED_PACKAGES=id.dana,com.gojek.gopaymerchant,com.gojek.gobiz
+
+# === Admin Bot Telegram (/webhook) ===
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_BOT_USERNAME=YourStoreBot
+# Owner ID menerima notif Pending Order + tombol inline Confirm (cf1/cf2) & /confirm /revoke /cekorder
+TELEGRAM_OWNER_ID=
+# Admin ID menerima akses /input /config /grosir /stok /list
+TELEGRAM_ADMIN_ID=
+TELEGRAM_WEBHOOK_SECRET=
+
+# === Discord Webhook & Bot (Opsional tapi direkomendasikan) ===
+DISCORD_WEBHOOK_URL=
+ADMIN_DISCORD_IDS=
+# DISCORD_BOT_TOKEN=
+# DISCORD_APP_ID=
+# DISCORD_CLIENT_SECRET=
+# DISCORD_PUBLIC_KEY=
+# DISCORD_GUILD_ID=
+# DISCORD_INVITE_URL=
+
+# === Opsional: Dev lokal tanpa HTTPS same-origin check ===
+ALLOW_LOCAL_DEV_ORIGIN=1
